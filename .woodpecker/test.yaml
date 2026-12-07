@@ -100,7 +100,7 @@ steps:
         -H "Content-Type: application/json"
         -H "X-Signature: $$sig"
         -X POST -d @./data.json
-        https://webhook.kevinhorst.de/hooks/deploy-liftoff
+        https://webhook8.kevinhorst.de/hooks/deploy-liftoff
 
   - name: smoke tests on production
     image: ghcr.io/orange-opensource/hurl:8.1.0
