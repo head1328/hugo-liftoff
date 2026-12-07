@@ -42,7 +42,7 @@ steps:
   # Mirrors the shellcheck pre-commit hook, which can be bypassed with
   # --no-verify. Keep the image tag in sync with .pre-commit-config.yaml.
   - name: lint shell
-    image: koalaman/shellcheck-alpine:v0.11.0
+    image: koalaman/shellcheck-alpine:v0.12.0
     commands:
       # `find -exec ... +` exits 0 when nothing matches, which would make
       # this step pass without checking anything. Fail loudly instead.
