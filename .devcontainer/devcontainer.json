@@ -3,7 +3,7 @@
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
-      "HUGO_VERSION": "0.171.0"
+      "HUGO_VERSION": "0.171.2"
     }
   },
   "remoteUser": "vscode",
