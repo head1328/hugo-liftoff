@@ -9,21 +9,17 @@
   "remoteUser": "vscode",
   "shutdownAction": "stopContainer",
   "features": {
-    "ghcr.io/devcontainers/features/python:1.8": {
-      "version": "3.14",
-      "installTools": false
-    },
     "ghcr.io/devcontainers/features/node:2.1.2": {
       "version": "lts"
     },
     "ghcr.io/devcontainers-extra/features/apt-packages:1.0.6": {
-      "packages": "git-lfs"
+      "packages": "git-lfs pre-commit"
     }
   },
   "postCreateCommand": {
     "Setup aliases": "cp ${containerWorkspaceFolder}/.devcontainer/.bash_aliases /home/vscode/.bash_aliases",
     "Setup global gitignore": "cp ${containerWorkspaceFolder}/.devcontainer/gitignore_global /home/vscode/.gitignore",
     "Install Git LFS": "git lfs install",
-    "Install and setup pre-commit": "pip install pre-commit && pre-commit install"
+    "Setup pre-commit": "pre-commit install"
   }
 }
