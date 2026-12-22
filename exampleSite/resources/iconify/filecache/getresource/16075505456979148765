@@ -1,0 +1,25 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: https://huggingface.co
+Access-Control-Expose-Headers: X-Repo-Commit,X-HF-Warning,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash,RateLimit,RateLimit-Policy
+Access-Control-Max-Age: 86400
+Alt-Svc: h3=":443"; ma=86400
+Content-Type: application/json; charset=utf-8
+Cross-Origin-Opener-Policy: same-origin
+Date: Tue, 22 Dec 2026 12:05:04 GMT
+Etag: W/"e01-7AGNqNDhdYoS2aue67NX4pYwC8M"
+Ratelimit: "api";r=496;t=136
+Ratelimit-Policy: "fixed window";"api";q=500;w=300
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=31536000
+Vary: Origin
+Vary: Accept-Encoding
+Via: 1.1 8be4072f43c8c13d02688a798ea634a4.cloudfront.net (CloudFront)
+X-Amz-Cf-Id: tJKmFViniWFj6FWzxaAXqHM-MEPIEW_w52ffhi6Sr8e_hJLvoDrbBQ==
+X-Amz-Cf-Pop: AMS58-P3
+X-Cache: Miss from cloudfront
+X-Etags-1: W/"e01-7AGNqNDhdYoS2aue67NX4pYwC8M"
+X-Etags-2: W/"e01-7AGNqNDhdYoS2aue67NX4pYwC8M"
+X-Powered-By: huggingface-moon
+X-Request-Id: Root=1-6b2a6770-6fdee150547de612352c0e8b
+
+{"_id":"621ffdd236468d709f181e77","id":"stanfordnlp/imdb","author":"stanfordnlp","sha":"e6281661ce1c48d982bc483cf8a173c1bbeb5d31","lastModified":"2024-01-04T12:09:45.000Z","private":false,"gated":false,"disabled":false,"tags":["task_categories:text-classification","task_ids:sentiment-classification","annotations_creators:expert-generated","language_creators:expert-generated","multilinguality:monolingual","source_datasets:original","language:en","license:other","size_categories:100K<n<1M","format:parquet","modality:text","library:datasets","library:pandas","library:polars","library:mlcroissant","region:us"],"description":"\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for \"imdb\"\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nLarge Movie Review Dataset.\nThis is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing. There is additional unlabeled data for use as well.\n\n\t\n\t\t\n\t\n\t\n\t\tSupported Tasks and Leaderboards\n\t\n\nMore Information Needed\n\n\t\n\t\t\n\t\n\t\n\t\tLanguages\n\t\n\nMore Information Needed… See the full description on the dataset page: https://huggingface.co/datasets/stanfordnlp/imdb.","paperswithcode_id":"imdb-movie-reviews","downloads":123062,"likes":555,"cardData":{"annotations_creators":["expert-generated"],"language_creators":["expert-generated"],"language":["en"],"license":["other"],"multilinguality":["monolingual"],"size_categories":["10K<n<100K"],"source_datasets":["original"],"task_categories":["text-classification"],"task_ids":["sentiment-classification"],"paperswithcode_id":"imdb-movie-reviews","pretty_name":"IMDB","dataset_info":{"config_name":"plain_text","features":[{"name":"text","dtype":"string"},{"name":"label","dtype":{"class_label":{"names":{"0":"neg","1":"pos"}}}}],"splits":[{"name":"train","num_bytes":33432823,"num_examples":25000},{"name":"test","num_bytes":32650685,"num_examples":25000},{"name":"unsupervised","num_bytes":67106794,"num_examples":50000}],"download_size":83446840,"dataset_size":133190302},"configs":[{"config_name":"plain_text","data_files":[{"split":"train","path":"plain_text/train-*"},{"split":"test","path":"plain_text/test-*"},{"split":"unsupervised","path":"plain_text/unsupervised-*"}],"default":true}],"train-eval-index":[{"config":"plain_text","task":"text-classification","task_id":"binary_classification","splits":{"train_split":"train","eval_split":"test"},"col_mapping":{"text":"text","label":"target"},"metrics":[{"type":"accuracy"},{"name":"Accuracy"},{"type":"f1","name":"F1 macro","args":{"average":"macro"}},{"type":"f1","name":"F1 micro","args":{"average":"micro"}},{"type":"f1","name":"F1 weighted","args":{"average":"weighted"}},{"type":"precision","name":"Precision macro","args":{"average":"macro"}},{"type":"precision","name":"Precision micro","args":{"average":"micro"}},{"type":"precision","name":"Precision weighted","args":{"average":"weighted"}},{"type":"recall","name":"Recall macro","args":{"average":"macro"}},{"type":"recall","name":"Recall micro","args":{"average":"micro"}},{"type":"recall","name":"Recall weighted","args":{"average":"weighted"}}]}]},"siblings":[{"rfilename":".gitattributes"},{"rfilename":"README.md"},{"rfilename":"plain_text/test-00000-of-00001.parquet"},{"rfilename":"plain_text/train-00000-of-00001.parquet"},{"rfilename":"plain_text/unsupervised-00000-of-00001.parquet"}],"createdAt":"2022-03-02T23:29:22.000Z","usedStorage":83451539,"hashAlgorithm":"sha1","storageVersion":1}

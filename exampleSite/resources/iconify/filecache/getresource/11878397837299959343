@@ -1,0 +1,31 @@
+HTTP/2.0 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Cache-Control: public, max-age=60, s-maxage=60
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Tue, 22 Dec 2026 12:05:27 GMT
+Etag: W/"dac8e432bf9cef5fbfda70316ab6f4290c52251d39cde8da47c9228ceac9d162"
+Last-Modified: Tue, 22 Dec 2026 12:03:12 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept,Accept-Encoding, Accept, X-Requested-With
+X-Content-Type-Options: nosniff
+X-Etags-1: W/"dac8e432bf9cef5fbfda70316ab6f4290c52251d39cde8da47c9228ceac9d162"
+X-Etags-2: W/"dac8e432bf9cef5fbfda70316ab6f4290c52251d39cde8da47c9228ceac9d162"
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: fra
+X-Github-Media-Type: github.v3
+X-Github-Request-Id: 2B95:3F4A7C:6D9A0B8:A5A8F42:6B2A676F
+X-Ratelimit-Limit: 60
+X-Ratelimit-Remaining: 39
+X-Ratelimit-Reset: 1797942440
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 21
+X-Varied-Accept: application/json
+X-Xss-Protection: 0
+
+{"url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799","forks_url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799/forks","commits_url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799/commits","id":"ef610702eda92bc3b89261dd2242c799","node_id":"G_kwDOAB9vCtoAIGVmNjEwNzAyZWRhOTJiYzNiODkyNjFkZDIyNDJjNzk5","git_pull_url":"https://gist.github.com/ef610702eda92bc3b89261dd2242c799.git","git_push_url":"https://gist.github.com/ef610702eda92bc3b89261dd2242c799.git","html_url":"https://gist.github.com/head1328/ef610702eda92bc3b89261dd2242c799","files":{"main.go":{"filename":"main.go","type":"text/plain","language":"Go","raw_url":"https://gist.githubusercontent.com/head1328/ef610702eda92bc3b89261dd2242c799/raw/81fd764edbbae0aea82348d8e3d1158a4adc8edf/main.go","size":82,"truncated":false,"content":"package main\n\nimport \"fmt\"\n\nfunc main() {\n        fmt.Println(\"Hello, Liftoff!\")\n}","encoding":"utf-8"}},"public":true,"created_at":"2026-12-22T12:01:45Z","updated_at":"2026-12-22T12:03:12Z","description":"Hello world in Go, rendered by the Liftoff gist shortcode","comments":0,"user":null,"comments_enabled":true,"comments_url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799/comments","owner":{"login":"head1328","id":2060042,"node_id":"MDQ6VXNlcjIwNjAwNDI=","avatar_url":"https://avatars.githubusercontent.com/u/2060042?v=4","gravatar_id":"","url":"https://api.github.com/users/head1328","html_url":"https://github.com/head1328","followers_url":"https://api.github.com/users/head1328/followers","following_url":"https://api.github.com/users/head1328/following{/other_user}","gists_url":"https://api.github.com/users/head1328/gists{/gist_id}","starred_url":"https://api.github.com/users/head1328/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/head1328/subscriptions","organizations_url":"https://api.github.com/users/head1328/orgs","repos_url":"https://api.github.com/users/head1328/repos","events_url":"https://api.github.com/users/head1328/events{/privacy}","received_events_url":"https://api.github.com/users/head1328/received_events","type":"User","user_view_type":"public","site_admin":false},"forks":[],"history":[{"user":{"login":"head1328","id":2060042,"node_id":"MDQ6VXNlcjIwNjAwNDI=","avatar_url":"https://avatars.githubusercontent.com/u/2060042?v=4","gravatar_id":"","url":"https://api.github.com/users/head1328","html_url":"https://github.com/head1328","followers_url":"https://api.github.com/users/head1328/followers","following_url":"https://api.github.com/users/head1328/following{/other_user}","gists_url":"https://api.github.com/users/head1328/gists{/gist_id}","starred_url":"https://api.github.com/users/head1328/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/head1328/subscriptions","organizations_url":"https://api.github.com/users/head1328/orgs","repos_url":"https://api.github.com/users/head1328/repos","events_url":"https://api.github.com/users/head1328/events{/privacy}","received_events_url":"https://api.github.com/users/head1328/received_events","type":"User","user_view_type":"public","site_admin":false},"version":"fdad88c6da54ffcfa3cfeb0e1471131372669a86","committed_at":"2026-12-22T12:03:12Z","change_status":{"total":0,"additions":0,"deletions":0},"url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799/fdad88c6da54ffcfa3cfeb0e1471131372669a86"},{"user":{"login":"head1328","id":2060042,"node_id":"MDQ6VXNlcjIwNjAwNDI=","avatar_url":"https://avatars.githubusercontent.com/u/2060042?v=4","gravatar_id":"","url":"https://api.github.com/users/head1328","html_url":"https://github.com/head1328","followers_url":"https://api.github.com/users/head1328/followers","following_url":"https://api.github.com/users/head1328/following{/other_user}","gists_url":"https://api.github.com/users/head1328/gists{/gist_id}","starred_url":"https://api.github.com/users/head1328/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/head1328/subscriptions","organizations_url":"https://api.github.com/users/head1328/orgs","repos_url":"https://api.github.com/users/head1328/repos","events_url":"https://api.github.com/users/head1328/events{/privacy}","received_events_url":"https://api.github.com/users/head1328/received_events","type":"User","user_view_type":"public","site_admin":false},"version":"55b79c13af1515629205aa8ec1c5bb9a1aae8cd4","committed_at":"2026-12-22T12:01:45Z","change_status":{"total":7,"additions":7,"deletions":0},"url":"https://api.github.com/gists/ef610702eda92bc3b89261dd2242c799/55b79c13af1515629205aa8ec1c5bb9a1aae8cd4"}],"truncated":false}

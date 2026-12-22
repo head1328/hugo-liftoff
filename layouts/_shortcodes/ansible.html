@@ -1,0 +1,46 @@
+{{- /*
+Ansible Galaxy card for a role or a collection, fetched at build time.
+Set exactly one of role or collection, as namespace.name.
+
+  {{< ansible role="geerlingguy.docker" >}}
+  {{< ansible collection="community.general" >}}
+*/ -}}
+{{- $role := .Get "role" -}}
+{{- $collection := .Get "collection" -}}
+{{- if eq (not $role) (not $collection) -}}
+  {{- errorf "liftoff: ansible shortcode in %s needs either role or collection" .Page.File.Path -}}
+{{- end -}}
+{{- $parts := split (or $role $collection) "." -}}
+{{- $ns := index $parts 0 -}}
+{{- $name := delimit (after 1 $parts) "." -}}
+{{- $galaxy := "https://galaxy.ansible.com" -}}
+{{- $card := dict "title" (printf "%s.%s" $ns $name) "icon" "simple-icons:ansible" -}}
+{{- if $role -}}
+  {{- $card = merge $card (dict "url" (printf "%s/ui/standalone/roles/%s/%s/" $galaxy $ns $name)) -}}
+  {{- with partial "remote-json.html" (printf "%s/api/v1/roles/?owner__username=%s&name=%s" $galaxy $ns $name) -}}
+    {{- range first 1 .results -}}
+      {{- $version := "" -}}
+      {{- range first 1 (sort .summary_fields.versions "release_date" "desc") }}{{ $version = .name }}{{ end -}}
+      {{- $card = merge $card (dict
+        "description" .description
+        "version" $version
+        "tags" .summary_fields.tags
+        "stats" (slice (dict "icon" "mdi:download-outline" "count" .download_count "label" (i18n "repo_downloads")))
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $card = merge $card (dict "url" (printf "%s/ui/repo/published/%s/%s/" $galaxy $ns $name)) -}}
+  {{- $base := printf "%s/api/v3/plugin/ansible/content/published/collections/index/%s/%s/" $galaxy $ns $name -}}
+  {{- with partial "remote-json.html" $base -}}
+    {{- $version := .highest_version.version -}}
+    {{- $card = merge $card (dict
+      "version" $version
+      "stats" (slice (dict "icon" "mdi:download-outline" "count" .download_count "label" (i18n "repo_downloads")))
+    ) -}}
+    {{- with partial "remote-json.html" (printf "%sversions/%s/" $base $version) -}}
+      {{- $card = merge $card (dict "description" .metadata.description "tags" .metadata.tags) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "repo-card.html" $card -}}

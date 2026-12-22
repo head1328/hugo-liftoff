@@ -1,0 +1,10 @@
+{{- /*
+Repository card for any Gitea instance, fetched at build time.
+
+  {{< gitea server="https://gitea.com" repo="gitea/helm-gitea" >}}
+*/ -}}
+{{- with .Get "server" -}}
+  {{- partial "forge-card.html" (dict "server" . "repo" ($.Get "repo") "icon" "simple-icons:gitea") -}}
+{{- else -}}
+  {{- errorf "liftoff: gitea shortcode in %s needs a server" .Page.File.Path -}}
+{{- end -}}

@@ -1,0 +1,134 @@
+/*
+ * Repo card: codeberg, forgejo, gitea, github, gitlab, huggingface and
+ * ansible shortcodes. Gist: code block with a file caption.
+ */
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  margin-block: var(--space-5);
+  overflow: hidden;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.repo-card:hover {
+  border-color: var(--color-accent);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.repo-card__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.repo-card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.repo-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.repo-card__platform {
+  display: inline-flex;
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+.repo-card__title {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.repo-card:hover .repo-card__title {
+  color: var(--color-accent);
+}
+
+.repo-card__desc {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.repo-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.repo-card__tag {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.repo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  color: var(--color-text-dim);
+  font-size: var(--text-sm);
+}
+
+.repo-card__lang,
+.repo-card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.repo-card__lang::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.gist {
+  margin: var(--space-5) 0;
+}
+
+.gist__caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.gist__owner::before {
+  content: "/ ";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-card {
+    transition: none;
+  }
+
+  .repo-card:hover {
+    transform: none;
+  }
+}

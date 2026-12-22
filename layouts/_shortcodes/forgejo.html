@@ -1,0 +1,10 @@
+{{- /*
+Repository card for any Forgejo instance, fetched at build time.
+
+  {{< forgejo server="https://codeberg.org" repo="forgejo/forgejo" >}}
+*/ -}}
+{{- with .Get "server" -}}
+  {{- partial "forge-card.html" (dict "server" . "repo" ($.Get "repo") "icon" "simple-icons:forgejo") -}}
+{{- else -}}
+  {{- errorf "liftoff: forgejo shortcode in %s needs a server" .Page.File.Path -}}
+{{- end -}}

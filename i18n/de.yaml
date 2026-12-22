@@ -39,3 +39,8 @@ sponsor: Unterstützen
 sponsor_title: "{{ .Title }} unterstützen"
 sponsor_text: "{{ .Title }} ist freie Open-Source-Software. Jede Unterstützung hilft, die Entwicklung fortzuführen."
 dismiss: Ausblenden
+repo_stars: Sterne
+repo_forks: Forks
+repo_likes: Likes
+repo_downloads: Downloads
+repo_version: Aktuelle Version

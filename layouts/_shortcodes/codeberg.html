@@ -1,0 +1,7 @@
+{{- /*
+Codeberg repository card with description, language, stars and forks,
+fetched at build time.
+
+  {{< codeberg repo="forgejo/forgejo" >}}
+*/ -}}
+{{- partial "forge-card.html" (dict "server" "https://codeberg.org" "repo" (.Get "repo") "icon" "simple-icons:codeberg") -}}

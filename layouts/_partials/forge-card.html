@@ -1,0 +1,20 @@
+{{- /*
+Repository card for Forgejo and Gitea instances, which share the same
+REST API. Used by the codeberg, forgejo and gitea shortcodes.
+
+  {{ partial "forge-card.html" (dict "server" "https://codeberg.org" "repo" "owner/name" "icon" "simple-icons:codeberg") }}
+*/ -}}
+{{- $server := strings.TrimSuffix "/" .server -}}
+{{- $card := dict "url" (printf "%s/%s" $server .repo) "title" .repo "icon" .icon -}}
+{{- with partial "remote-json.html" (printf "%s/api/v1/repos/%s" $server .repo) -}}
+  {{- $card = merge $card (dict
+    "url" .html_url
+    "title" .full_name
+    "description" .description
+    "language" .language
+    "stats" (slice
+      (dict "icon" "mdi:star-outline" "count" .stars_count "label" (i18n "repo_stars"))
+      (dict "icon" "mdi:source-fork" "count" .forks_count "label" (i18n "repo_forks")))
+  ) -}}
+{{- end -}}
+{{- partial "repo-card.html" $card -}}
