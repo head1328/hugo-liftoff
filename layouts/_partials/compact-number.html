@@ -1,0 +1,18 @@
+{{- /*
+Formats a count as 950, 1.2k, 27M, using the page language's decimal
+separator.
+
+  {{ partial "compact-number.html" 27494041 }}  // 27M
+*/ -}}
+{{- $n := float . -}}
+{{- $out := lang.FormatNumber 0 $n -}}
+{{- range slice (slice 1e9 "B") (slice 1e6 "M") (slice 1e3 "k") -}}
+  {{- $unit := index . 0 -}}
+  {{- if ge $n $unit -}}
+    {{- $v := div $n $unit -}}
+    {{- $num := lang.FormatNumber (cond (lt $v 10) 1 0) $v -}}
+    {{- $out = printf "%s%s" (replaceRE `[.,]0$` "" $num) (index . 1) -}}
+    {{- break -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

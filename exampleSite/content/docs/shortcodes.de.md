@@ -748,3 +748,69 @@ Die Variante `info` hält sich auf einer leicht getönten Fläche zurück.
 {{< banner title="Breaking Change" icon="mdi:alert-outline" variant="warning" button="Migrationsanleitung|/docs" >}}
 Die Variante `warning` ist für alles, was niemand übersehen darf.
 {{< /banner >}}
+
+---
+
+## Repository-Cards {#repository-cards}
+
+Cards für Repositories, Modelle und Pakete. Beschreibung und Zahlen
+holt Hugo beim Build, die Seite lädt also nichts von Dritten nach.
+Jede Card verlinkt auf ihre Quelle.
+
+| Shortcode     | Parameter                                  | Zeigt                                   |
+|---------------|--------------------------------------------|-----------------------------------------|
+| `codeberg`    | `repo`                                     | Beschreibung, Sprache, Sterne, Forks    |
+| `forgejo`     | `server`, `repo`                           | Beschreibung, Sprache, Sterne, Forks    |
+| `gitea`       | `server`, `repo`                           | Beschreibung, Sprache, Sterne, Forks    |
+| `github`      | `repo`, `thumbnail` (`true`)               | Beschreibung, Sprache, Sterne, Forks    |
+| `gitlab`      | `project` (Pfad oder ID), `server`         | Beschreibung, Sterne, Forks             |
+| `huggingface` | `model` oder `dataset`                     | Task, Library, Likes, Downloads         |
+| `ansible`     | `role` oder `collection` (`namespace.name`) | Beschreibung, Tags, Version, Downloads |
+
+`server` erwartet die Basis-URL der Instanz, bei `gitlab` ist
+`https://gitlab.com` voreingestellt. Schlägt ein Request fehl, gibt der
+Build nur eine Warnung aus und die Card zeigt Name und Link.
+
+Die Antworten landen im `getresource`-Cache von Hugo, der standardmäßig
+nie abläuft. Wer die Zahlen regelmäßig aktualisieren will, setzt ein
+`maxAge`:
+
+```toml
+[caches.getresource]
+  maxAge = "24h"
+```
+
+```markdown
+{{</* codeberg repo="forgejo/forgejo" */>}}
+{{</* github repo="gohugoio/hugo" thumbnail="true" */>}}
+{{</* ansible role="geerlingguy.docker" */>}}
+```
+
+{{< codeberg repo="forgejo/forgejo" >}}
+{{< forgejo server="https://code.forgejo.org" repo="forgejo/runner" >}}
+{{< gitea server="https://gitea.com" repo="gitea/helm-gitea" >}}
+{{< github repo="gohugoio/hugo" thumbnail="true" >}}
+{{< gitlab project="gitlab-org/gitlab-runner" >}}
+{{< huggingface model="google-bert/bert-base-uncased" >}}
+{{< huggingface dataset="stanfordnlp/imdb" >}}
+{{< ansible role="geerlingguy.docker" >}}
+{{< ansible collection="community.general" >}}
+
+---
+
+## `gist` {#gist}
+
+Zeigt die Dateien eines GitHub-Gists als Codeblöcke, abgerufen beim
+Build. Anders als GitHubs Script-Embed funktioniert das auch mit einer
+strikten Content Security Policy.
+
+| Param  | Typ    | Beschreibung                                   |
+|--------|--------|------------------------------------------------|
+| `id`   | string | Gist-ID aus der URL.                           |
+| `file` | string | Optional. Nur diese Datei anzeigen.            |
+
+```markdown
+{{</* gist id="ef610702eda92bc3b89261dd2242c799" */>}}
+```
+
+{{< gist id="ef610702eda92bc3b89261dd2242c799" >}}

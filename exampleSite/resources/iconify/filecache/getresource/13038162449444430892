@@ -1,0 +1,20 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Accept-Encoding
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Max-Age: 86400
+Age: 739
+Cache-Control: public, max-age=604800, min-refresh=604800, immutable
+Cf-Cache-Status: HIT
+Cf-Ray: a6defe14dcb7a118-MUC
+Content-Type: image/svg+xml; charset=utf-8
+Cross-Origin-Resource-Policy: cross-origin
+Date: Tue, 22 Dec 2026 12:05:02 GMT
+Last-Modified: Tue, 22 Dec 2026 11:52:43 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=7sBevD5flT%2BEhIVNInn%2FQoDnxUNgXgf%2FH36ZUezDtaLTZA%2BCpX6ENK0i5ufuYqIeP6cvpOZtD0P%2BUqcghneaVZUV5%2FeG3L0yireX9gu0HR8VcjcIN%2Fyc8ZTlP6y4R%2BtC6I7Suw%3D%3D"}]}
+Server: cloudflare
+X-Etags-1: f8d45b2388c08f480fc3dfab26f6bc7a
+X-Etags-2: f8d45b2388c08f480fc3dfab26f6bc7a
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="m12 15.39l-3.76 2.27l.99-4.28l-3.32-2.88l4.38-.37L12 6.09l1.71 4.04l4.38.37l-3.32 2.88l.99 4.28M22 9.24l-7.19-.61L12 2L9.19 8.63L2 9.24l5.45 4.73L5.82 21L12 17.27L18.18 21l-1.64-7.03z"/></svg>

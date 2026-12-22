@@ -1,0 +1,29 @@
+{{- /*
+GitHub repository card, fetched at build time. thumbnail="true" adds
+GitHub's social preview image, downloaded and served from the site.
+
+  {{< github repo="gohugoio/hugo" thumbnail="true" >}}
+*/ -}}
+{{- $repo := .Get "repo" -}}
+{{- $card := dict "url" (printf "https://github.com/%s" $repo) "title" $repo "icon" "simple-icons:github" -}}
+{{- with partial "remote-json.html" (printf "https://api.github.com/repos/%s" $repo) -}}
+  {{- $card = merge $card (dict
+    "url" .html_url
+    "title" .full_name
+    "description" .description
+    "language" .language
+    "stats" (slice
+      (dict "icon" "mdi:star-outline" "count" .stargazers_count "label" (i18n "repo_stars"))
+      (dict "icon" "mdi:source-fork" "count" .forks_count "label" (i18n "repo_forks")))
+  ) -}}
+{{- end -}}
+{{- if eq (.Get "thumbnail") "true" -}}
+  {{- $url := printf "https://opengraph.githubassets.com/1/%s" $repo -}}
+  {{- $res := try (resources.GetRemote $url) -}}
+  {{- with $res.Err -}}
+    {{- warnf "liftoff: failed to fetch %s: %s" $url . -}}
+  {{- else with $res.Value -}}
+    {{- $card = merge $card (dict "thumbnail" (resources.Copy (printf "images/github/%s.png" (replace $repo "/" "-")) .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "repo-card.html" $card -}}

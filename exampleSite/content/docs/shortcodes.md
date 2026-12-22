@@ -739,3 +739,68 @@ The `info` variant sits quietly on a tinted surface.
 {{< banner title="Breaking change" icon="mdi:alert-outline" variant="warning" button="Migration guide|/docs" >}}
 The `warning` variant is for things readers must not miss.
 {{< /banner >}}
+
+---
+
+## Repository cards {#repository-cards}
+
+Cards for repositories, models and packages. Description and counts are
+fetched at build time, so the page loads nothing from third parties.
+Each card links to its source.
+
+| Shortcode     | Params                                     | Shows                                   |
+|---------------|--------------------------------------------|-----------------------------------------|
+| `codeberg`    | `repo`                                     | description, language, stars, forks     |
+| `forgejo`     | `server`, `repo`                           | description, language, stars, forks     |
+| `gitea`       | `server`, `repo`                           | description, language, stars, forks     |
+| `github`      | `repo`, `thumbnail` (`true`)               | description, language, stars, forks     |
+| `gitlab`      | `project` (path or ID), `server`           | description, stars, forks               |
+| `huggingface` | `model` or `dataset`                       | task, library, likes, downloads         |
+| `ansible`     | `role` or `collection` (`namespace.name`)  | description, tags, version, downloads   |
+
+`server` takes the instance base URL. `gitlab` defaults to
+`https://gitlab.com`. If a request fails, the build only warns and the
+card falls back to the name and link.
+
+Responses land in Hugo's `getresource` cache, which by default never
+expires. To refresh the counts regularly, set a `maxAge`:
+
+```toml
+[caches.getresource]
+  maxAge = "24h"
+```
+
+```markdown
+{{</* codeberg repo="forgejo/forgejo" */>}}
+{{</* github repo="gohugoio/hugo" thumbnail="true" */>}}
+{{</* ansible role="geerlingguy.docker" */>}}
+```
+
+{{< codeberg repo="forgejo/forgejo" >}}
+{{< forgejo server="https://code.forgejo.org" repo="forgejo/runner" >}}
+{{< gitea server="https://gitea.com" repo="gitea/helm-gitea" >}}
+{{< github repo="gohugoio/hugo" thumbnail="true" >}}
+{{< gitlab project="gitlab-org/gitlab-runner" >}}
+{{< huggingface model="google-bert/bert-base-uncased" >}}
+{{< huggingface dataset="stanfordnlp/imdb" >}}
+{{< ansible role="geerlingguy.docker" >}}
+{{< ansible collection="community.general" >}}
+
+---
+
+## `gist` {#gist}
+
+Renders the files of a GitHub Gist as code blocks, fetched at build
+time. Unlike GitHub's script embed, it works under a strict Content
+Security Policy.
+
+| Param  | Type   | Description                                    |
+|--------|--------|------------------------------------------------|
+| `id`   | string | Gist ID from the URL.                          |
+| `file` | string | Optional. Render only this file.               |
+
+```markdown
+{{</* gist id="ef610702eda92bc3b89261dd2242c799" */>}}
+```
+
+{{< gist id="ef610702eda92bc3b89261dd2242c799" >}}

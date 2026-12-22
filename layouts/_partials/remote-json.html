@@ -1,0 +1,29 @@
+{{- /*
+Fetches and decodes a JSON document at build time. Returns the decoded
+value, or nil on any failure. Failures only warn, so a card whose API
+is down still renders with its fallback content.
+
+  {{ $data := partial "remote-json.html" "https://codeberg.org/api/v1/repos/owner/name" }}
+
+Responses land in the getresource cache. Its maxAge decides how long
+counts stay frozen; Hugo's default (-1) never refetches.
+*/ -}}
+{{- $url := . -}}
+{{- $data := false -}}
+{{- $res := try (resources.GetRemote $url (dict "headers" (dict "Accept" "application/json"))) -}}
+{{- with $res.Err -}}
+  {{- warnf "liftoff: failed to fetch %s: %s" $url . -}}
+{{- else -}}
+  {{- /* GetRemote returns nil on 404. */ -}}
+  {{- with $res.Value -}}
+    {{- $decoded := try (transform.Unmarshal .) -}}
+    {{- with $decoded.Err -}}
+      {{- warnf "liftoff: unexpected response from %s: %s" $url . -}}
+    {{- else -}}
+      {{- $data = $decoded.Value -}}
+    {{- end -}}
+  {{- else -}}
+    {{- warnf "liftoff: %s not found" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $data -}}

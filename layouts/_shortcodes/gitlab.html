@@ -1,0 +1,21 @@
+{{- /*
+GitLab project card, fetched at build time. project takes the path or
+the numeric ID; server defaults to gitlab.com.
+
+  {{< gitlab project="gitlab-org/gitlab-runner" >}}
+  {{< gitlab server="https://gitlab.example.com" project="42" >}}
+*/ -}}
+{{- $server := strings.TrimSuffix "/" (.Get "server" | default "https://gitlab.com") -}}
+{{- $project := .Get "project" -}}
+{{- $card := dict "url" (printf "%s/%s" $server $project) "title" $project "icon" "simple-icons:gitlab" -}}
+{{- with partial "remote-json.html" (printf "%s/api/v4/projects/%s" $server (urlquery $project)) -}}
+  {{- $card = merge $card (dict
+    "url" .web_url
+    "title" .path_with_namespace
+    "description" .description
+    "stats" (slice
+      (dict "icon" "mdi:star-outline" "count" .star_count "label" (i18n "repo_stars"))
+      (dict "icon" "mdi:source-fork" "count" .forks_count "label" (i18n "repo_forks")))
+  ) -}}
+{{- end -}}
+{{- partial "repo-card.html" $card -}}

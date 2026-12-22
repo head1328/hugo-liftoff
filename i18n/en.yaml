@@ -39,3 +39,8 @@ sponsor: Sponsor
 sponsor_title: "Support {{ .Title }}"
 sponsor_text: "{{ .Title }} is free and open source. Support keeps development going."
 dismiss: Dismiss
+repo_stars: Stars
+repo_forks: Forks
+repo_likes: Likes
+repo_downloads: Downloads
+repo_version: Latest version

@@ -1,0 +1,60 @@
+{{- /*
+Card for a repository, model, dataset or package. The platform
+shortcodes (codeberg, github, ...) fetch the data and pass a dict:
+
+  url          link target (required)
+  title        "owner/name" (required)
+  icon         platform Iconify identifier
+  description  optional text
+  language     optional programming language
+  version      optional latest version
+  stats        optional slice of dicts: icon, count, label
+  tags         optional slice of strings
+  thumbnail    optional image resource
+*/ -}}
+<a class="repo-card" href="{{ .url }}" rel="noopener">
+  {{- with .thumbnail }}
+    <img class="repo-card__thumb" src="{{ .RelPermalink }}" alt="" loading="lazy"{{ with .Width }} width="{{ . }}"{{ end }}{{ with .Height }} height="{{ . }}"{{ end }}>
+  {{- end }}
+  <span class="repo-card__body">
+    <span class="repo-card__head">
+      {{- with .icon }}
+        <span class="repo-card__platform" aria-hidden="true">{{ partial "icon.html" . }}</span>
+      {{- end }}
+      <span class="repo-card__title">{{ .title }}</span>
+    </span>
+    {{- with .description }}
+      <span class="repo-card__desc">{{ . }}</span>
+    {{- end }}
+    {{- with .tags }}
+      <span class="repo-card__tags">
+        {{- range first 6 . }}
+          <span class="repo-card__tag">{{ . }}</span>
+        {{- end }}
+      </span>
+    {{- end }}
+    {{- if or .language .version .stats }}
+      <span class="repo-card__meta">
+        {{- with .language }}
+          <span class="repo-card__lang">{{ . }}</span>
+        {{- end }}
+        {{- with .version }}
+          <span class="repo-card__stat" title="{{ i18n "repo_version" }}">
+            {{- partial "icon.html" "mdi:tag-outline" -}}
+            <span class="visually-hidden">{{ i18n "repo_version" }}</span>
+            {{ . }}
+          </span>
+        {{- end }}
+        {{- range .stats }}
+          {{- if ne .count nil }}
+            <span class="repo-card__stat" title="{{ .label }}: {{ lang.FormatNumber 0 .count }}">
+              {{- partial "icon.html" .icon -}}
+              <span class="visually-hidden">{{ .label }}</span>
+              {{ partial "compact-number.html" .count }}
+            </span>
+          {{- end }}
+        {{- end }}
+      </span>
+    {{- end }}
+  </span>
+</a>

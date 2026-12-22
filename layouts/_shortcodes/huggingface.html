@@ -1,0 +1,28 @@
+{{- /*
+Hugging Face card for a model or a dataset, fetched at build time. Set
+exactly one of model or dataset.
+
+  {{< huggingface model="google-bert/bert-base-uncased" >}}
+  {{< huggingface dataset="stanfordnlp/imdb" >}}
+*/ -}}
+{{- $kind := cond (.Get "dataset") "datasets" "models" -}}
+{{- $id := or (.Get "model") (.Get "dataset") -}}
+{{- if and (.Get "model") (.Get "dataset") -}}
+  {{- errorf "liftoff: huggingface shortcode in %s takes model or dataset, not both" .Page.File.Path -}}
+{{- end -}}
+{{- $path := cond (eq $kind "datasets") (printf "datasets/%s" $id) $id -}}
+{{- $card := dict "url" (printf "https://huggingface.co/%s" $path) "title" $id "icon" "simple-icons:huggingface" -}}
+{{- with partial "remote-json.html" (printf "https://huggingface.co/api/%s/%s" $kind $id) -}}
+  {{- $tags := slice -}}
+  {{- with .pipeline_tag }}{{ $tags = $tags | append . }}{{ end -}}
+  {{- with .library_name }}{{ $tags = $tags | append . }}{{ end -}}
+  {{- with .cardData }}{{ with .pretty_name }}{{ $card = merge $card (dict "description" .) }}{{ end }}{{ end -}}
+  {{- $card = merge $card (dict
+    "title" .id
+    "tags" $tags
+    "stats" (slice
+      (dict "icon" "mdi:heart-outline" "count" .likes "label" (i18n "repo_likes"))
+      (dict "icon" "mdi:download-outline" "count" .downloads "label" (i18n "repo_downloads")))
+  ) -}}
+{{- end -}}
+{{- partial "repo-card.html" $card -}}

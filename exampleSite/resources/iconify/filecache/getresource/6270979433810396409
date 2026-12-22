@@ -1,0 +1,23 @@
+HTTP/2.0 200 OK
+Access-Control-Expose-Headers: Correlation-ID
+Allow: GET, PATCH, DELETE, HEAD, OPTIONS
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6defe8ebedde0d1-MUC
+Content-Language: en-us
+Content-Type: application/json
+Correlation-Id: 1c0dcac2ffd84f9880beaa0aa570370c
+Cross-Origin-Opener-Policy: same-origin
+Date: Tue, 22 Dec 2026 12:05:26 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Referrer-Policy: same-origin
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=oQzDIvGHrp5%2B9nuEQ35O%2BTh5ywSYZIIMzJQgPC7Pt6GDIYYhQ9I%2FZfv2kQQq4tz%2BhCP5RpXaFX2pCmlgP0EYXjeT4%2Fu4Y1Xhys7VvrZI1GJOsNY9BjTIv1bch8%2Bz0YyZ%2FvfejA%3D%3D"}]}
+Server: cloudflare
+Set-Cookie: 5ceea3ad3c3a60af203c126b07e8ab00=f2c2d4c9f02abc5a471c4d90733f9a84; path=/; HttpOnly; Secure; SameSite=None
+Vary: Accept, Accept-Language, Cookie
+X-Content-Type-Options: nosniff
+X-Etags-1: af73ea36ee3f02fa6f7245e9b69e5f6a
+X-Etags-2: af73ea36ee3f02fa6f7245e9b69e5f6a
+X-Frame-Options: SAMEORIGIN
+X-Varied-Accept: application/json
+
+{"href":"/api/content/published/v3/plugin/ansible/content/published/collections/index/community/general/","namespace":"community","name":"general","deprecated":false,"versions_url":"/api/content/published/v3/plugin/ansible/content/published/collections/index/community/general/versions/","highest_version":{"href":"/api/content/published/v3/plugin/ansible/content/published/collections/index/community/general/versions/14.1.0/","version":"14.1.0"},"created_at":"2023-05-08T20:24:32.057064Z","updated_at":"2026-11-30T18:27:04.186898Z","download_count":298110816}

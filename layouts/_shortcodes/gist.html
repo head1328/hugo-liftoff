@@ -1,0 +1,30 @@
+{{- /*
+Renders the files of a GitHub Gist as highlighted code blocks, fetched
+at build time. A script embed would need document.write and a
+third-party script source, both blocked by a strict CSP.
+
+  {{< gist id="ef610702eda92bc3b89261dd2242c799" >}}
+  {{< gist id="ef610702eda92bc3b89261dd2242c799" file="main.go" >}}
+*/ -}}
+{{- $id := .Get "id" -}}
+{{- $only := .Get "file" -}}
+{{- with partial "remote-json.html" (printf "https://api.github.com/gists/%s" $id) -}}
+  {{- $gist := . -}}
+  {{- range $name, $file := .files -}}
+    {{- if or (not $only) (eq $name $only) -}}
+      {{- if $file.truncated -}}
+        {{- warnf "liftoff: gist %s file %s exceeds the API limit and is cut off" $id $name -}}
+      {{- end -}}
+      <figure class="gist">
+        <figcaption class="gist__caption">
+          {{- partial "icon.html" "simple-icons:github" -}}
+          <a href="{{ $gist.html_url }}#file-{{ replaceRE `[^a-z0-9_-]` "-" (lower $name) }}" rel="noopener">{{ $name }}</a>
+          {{- with $gist.owner }}<span class="gist__owner">{{ .login }}</span>{{ end -}}
+        </figcaption>
+        {{- partial "codeblock.html" (dict "language" (lower ($file.language | default "text")) "content" $file.content) -}}
+      </figure>
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  <p><a href="https://gist.github.com/{{ $id }}" rel="noopener">gist.github.com/{{ $id }}</a></p>
+{{- end -}}
