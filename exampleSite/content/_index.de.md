@@ -85,7 +85,7 @@ Issues aufmachen, Patches schicken.
 Deutsch und Englisch sind ab Werk dabei. Weitere Sprachen über eine
 YAML-Datei in `i18n/`.
 {{< /feature-card >}}
-{{< feature-card title="Fira Code" icon="mdi:format-letter-case" url="/docs/configuration" >}}
+{{< feature-card title="Fira Code" icon="mdi:format-letter-case" url="/docs/customization/#code-font" >}}
 Programmierfont mit Ligaturen ist eingebaut. Code-Blöcke lesen sich
 wie im Editor, nicht wie ein generischer Monospace-Fallback.
 {{< /feature-card >}}
