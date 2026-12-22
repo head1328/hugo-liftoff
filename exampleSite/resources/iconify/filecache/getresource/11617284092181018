@@ -2,17 +2,17 @@ HTTP/2.0 200 OK
 Access-Control-Expose-Headers: Correlation-ID
 Allow: GET, DELETE, HEAD, OPTIONS
 Cf-Cache-Status: DYNAMIC
-Cf-Ray: a6defeab892de0d1-MUC
+Cf-Ray: a6df15f7d8b85540-MUC
 Content-Language: en-us
 Content-Type: application/json
-Correlation-Id: 16a66e946e75471e8c4f70270ff49b75
+Correlation-Id: d0d748e2de0e439d891d0007da1a9df0
 Cross-Origin-Opener-Policy: same-origin
-Date: Tue, 22 Dec 2026 12:05:27 GMT
+Date: Tue, 22 Dec 2026 12:21:22 GMT
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
 Referrer-Policy: same-origin
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8EfL6o4T9oA%2BLHGE9%2BofC4A%2FRZhpfDnV4h6GBD5JDSM%2FrvTT9tutIzGzQ0KETh3xnTAxTRAz522EdE%2BambTCGqkqH%2BXQ8UBslPDZdUWlUFe76Y%2B8yX%2B1ocu7xI4T6DqJhKLD8g%3D%3D"}]}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fQKXpyxBbPR4z5np8xCgN%2BEhOsjsWUMF%2B17XaUu8Oz%2BfzRLfP3rnGYSNNtBTsPPMPmbuI96oQhbk2ETTGh2e%2FePotTpoi%2BPYHyaKT%2BHxBBfQMTwaPEwicwFr9UNZRPOFTFatiQ%3D%3D"}]}
 Server: cloudflare
-Set-Cookie: 5ceea3ad3c3a60af203c126b07e8ab00=f2c2d4c9f02abc5a471c4d90733f9a84; path=/; HttpOnly; Secure; SameSite=None
+Set-Cookie: 5ceea3ad3c3a60af203c126b07e8ab00=114d70e72867ef12aaff490360d45549; path=/; HttpOnly; Secure; SameSite=None
 Vary: Accept, Accept-Language, Cookie
 X-Content-Type-Options: nosniff
 X-Etags-1: 0bac31606f32dd1a7f4d85f545103208

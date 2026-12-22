@@ -1,0 +1,92 @@
+HTTP/2.0 200 OK
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df2fc7688907f0-MUC
+Content-Type: text/html; charset=utf-8
+Date: Tue, 22 Dec 2026 12:38:58 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dKq5IDEXb5QjrFervoayWiViVhaAksp%2BjbE9yCIJEjHX3c14fjGFOxqnbxaeblugCvAquoPGZkDuYC9Q6CyTgAHKGNPFYINTSmwRR%2FQb8mj5kg1KAX8tVylp259ykl1IXw%3D%3D"}]}
+Server: cloudflare
+Set-Cookie: XSRF-TOKEN=eyJpdiI6InpZL3MrWVUyL0lNTHRBNUovRDQrN1E9PSIsInZhbHVlIjoidjNoT1M1RmZyS1E2ckhFbnpUVm81ZE05Tit3c3Y4SzNUejNGVWR4c2tPajhGaTNYOXdieEQ2SjRiNHFLNXg0NnJqeDhtaHhjQ29pWnNyb0ZQYjFUbjhDZnZpSnhRRnBhaGhZVnJLQUZQVFFOYU9QY2xRZlJkTDIyKzBNMlVhd2EiLCJtYWMiOiJlM2NlNzRiM2ZmOTg2ZGNmMTY4NzA5YjE0MjI1YjdhODA5N2UyMjBmMjZmMjZlYzE2YzMxZjcyOGYxNWJlZWUzIiwidGFnIjoiIn0%3D; expires=Thu, 25 Mar 2032 12:38:58 GMT; Max-Age=165888000; path=/; domain=.pixelfed.social; secure; samesite=lax
+Set-Cookie: pxfs=eyJpdiI6IjhUVjBhSWlneEtvOTZGaTBxak5qd3c9PSIsInZhbHVlIjoib2RVVDRxWWp1b3NnUjBiRlJ0OWlBdUhmc2tIcWYzSzRPeG54SnhKVDdCc1ppVEhQRkRybzd6QkRlRXhFRjNxdGltZkxPOGNvSVdaRkdsZ3d2b0VFTHFoKzhJdVdKRTR5RWRhb2FxRENqY3pUK2MvaXhWb0Q1Y2lOTGoxNXljODUiLCJtYWMiOiI0ZGVlOTM4MmE4N2FmNjEyMDlmYWIxNzlhMWZlNDhmYjVjN2UzNDU0OTk3MjU1ZTY2YTY5NGE5OTRiY2NiNTY4IiwidGFnIjoiIn0%3D; expires=Thu, 25 Mar 2032 12:38:58 GMT; Max-Age=165888000; path=/; domain=.pixelfed.social; secure; httponly; samesite=lax
+Vary: Accept-Encoding
+Vary: Accept-Language
+X-Content-Type-Options: nosniff
+X-Etags-1: 90bba4e2a95d63305fbdcefe4107aadb
+X-Etags-2: 90bba4e2a95d63305fbdcefe4107aadb
+X-Frame-Options: SAMEORIGIN
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="csrf-token" content="poxoVpFAPd0ajpzsnjp7VwVO7KFSXVV30ShWpqiE">
+    <title>Pixelfed: &quot;This is the new Pixelfed. Not a redesign…&quot; · pixelfed</title>
+    <meta name="description" content="This is the new Pixelfed. Not a redesign, a rebuild. The entire webUI from scratch: faster, more accessible, and properly responsive on mobile and desktop. Coming soon. #pixelfed">
+    <link rel="canonical" href="https://pixelfed.social/p/pixelfed/999303074171335533">
+    <meta property="og:site_name" content="pixelfed">
+    <meta property="og:title" content="Pixelfed (@pixelfed)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pixelfed.social/p/pixelfed/999303074171335533">
+    <meta property="og:description" content="This is the new Pixelfed. Not a redesign, a rebuild. The entire webUI from scratch: faster, more accessible, and properly responsive on mobile and desktop. Coming soon. #pixelfed">
+    <meta property="og:image" content="https://pxscdn.com/public/m/_v2/47/9a26d276d-23d3a8/VP59AJieJ0Bu/bUpVBzqh5eEo21VFgg6uLncZuoIKVqe8lKWchInS.jpg">
+    <meta property="og:image:alt" content="The new Pixelfed web user interface">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="profile:username" content="pixelfed@pixelfed.social">
+    <meta property="article:published_time" content="2026-08-29T13:13:39.000Z">
+    <link rel="alternate" type="application/activity+json" href="https://pixelfed.social/p/pixelfed/999303074171335533">
+    <link rel="alternate" type="application/json+oembed" href="https://pixelfed.social/api/oembed?url=https%3A%2F%2Fpixelfed.social%2Fp%2Fpixelfed%2F999303074171335533" title="Pixelfed: &quot;This is the new Pixelfed. Not a redesign…&quot;">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/img/pwa/icon.svg">
+    <link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="pixelfed">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme = null;
+            var layout = null;
+            try {
+                theme = localStorage.getItem('pf:theme');
+                layout = localStorage.getItem('pf:layout');
+            } catch (e) {}
+            var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            root.dataset.theme = dark ? 'dark' : 'light';
+            root.dataset.layout = layout === 'dock' ? 'dock' : 'rail';
+            if (theme === 'light' || theme === 'dark') {
+                document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+                    meta.setAttribute('content', dark ? '#0b0b0c' : '#ffffff');
+                    meta.removeAttribute('media');
+                });
+                document.querySelector('meta[name="color-scheme"]').setAttribute('content', theme);
+            }
+        })();
+    </script>
+    <link rel="preload" as="style" href="https://pixelfed.social/build/assets/app-ByIDqc7r.css" /><link rel="modulepreload" as="script" href="https://pixelfed.social/build/assets/main-B_JnOLK5.js" /><link rel="modulepreload" as="script" href="https://pixelfed.social/build/assets/vue-router-Bvq8eHrM.js" /><link rel="stylesheet" href="https://pixelfed.social/build/assets/app-ByIDqc7r.css" data-navigate-track="reload" /><script type="module" src="https://pixelfed.social/build/assets/main-B_JnOLK5.js" data-navigate-track="reload"></script></head>
+<body>
+    <div
+        id="app"
+        data-base="/"
+        data-name="pixelfed"
+        data-domain="pixelfed.social"
+        data-guest="1"
+        data-landing="spotlight"
+        data-welcome="0"
+        data-remote-kits="1"
+        data-intents="1"
+        data-build="8eb46c9ad89a9c9d"
+        data-story-link-followers="1000"
+        data-static-header="0"
+        data-static-header-locked="0"
+    ></div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6df2fc7688907f0',t:'MTc5Nzk0MzEzOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6df2fc7688907f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,19 @@
+HTTP/2.0 200 OK
+Connection: close
+Alt-Svc: h3=":443"; ma=86400
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df19683f382205-MUC
+Content-Type: application/activity+json
+Date: Tue, 22 Dec 2026 12:23:42 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=q1EwV6ZjjkBAHdJOQY%2B%2B3hxF1%2BMHGvSJ8J6ux3YlvESED3KLFT0z1anzbm06D65r6rfD1YPFAQCWVzK7%2FP2oKI227bssIczisbp2TVyNw43S7%2B%2BPZFQHxdQjAeJ7Yg%3D%3D"}]}
+Server: cloudflare
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Etags-1: 91403e25a67d52e0a0efbeac9cd13c7b
+X-Etags-2: 91403e25a67d52e0a0efbeac9cd13c7b
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+
+{"@context":["https://www.w3.org/ns/activitystreams","https://w3id.org/security/v1",{"loops":"https://joinloops.org/ns#","interactionPolicy":{"@id":"loops:interactionPolicy","@type":"@id"},"canFeature":{"@id":"loops:canFeature","@type":"@id"}}],"id":"https://loops.video/ap/users/79166405735485440","type":"Person","preferredUsername":"loops","name":"loops","summary":"<p>Official Loops account.</p>","inbox":"https://loops.video/ap/users/79166405735485440/inbox","outbox":"https://loops.video/ap/users/79166405735485440/outbox","followers":"https://loops.video/ap/users/79166405735485440/followers","following":"https://loops.video/ap/users/79166405735485440/following","manuallyApprovesFollowers":false,"url":"https://loops.video/@loops","publicKey":{"id":"https://loops.video/ap/users/79166405735485440#main-key","owner":"https://loops.video/ap/users/79166405735485440","publicKeyPem":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArRYWwInMnJEmeIf039GC\nzYivKYbrFmYQau+jIsoT2v2G5vDXgKYn/dTUxB1Ll/J88OYhxJvKgtM9mm3k9amq\nCVGDWbP9/KGW+QyeBxWoKAO7iLx+xXp3pVsBd3xcEOa/S0OAzfwdoBirbdqnhZaD\n6y1hoUrqiZNK0XvJ/iN+UuWHve0vtnYQ09Q/Pd8ip4OSsnsqmwX1zs8MyRyT1Jv5\nrlExT5zTyzrBxEdvUnFcXU6zhOijnhRDJQjRa5ZL3SWVI6MeBYKFlSvqiiRUccHs\n3Buo92Blt8w5Y8/XqzAwY7XP4SyuvaYiVt9H1f8gcpjJ0l9gnPzfwqjQmFzmtYDW\nQwIDAQAB\n-----END PUBLIC KEY-----\n"},"icon":{"type":"Image","mediaType":"image/jpeg","url":"https://loopsusercontent.com/avatars/4pgmQQ0x00/06zo02457.jpg"},"interactionPolicy":{"canFeature":{"automaticApproval":["https://www.w3.org/ns/activitystreams#Public"],"manualApproval":[]}},"endpoints":{"sharedInbox":"https://loops.video/ap/inbox"}}

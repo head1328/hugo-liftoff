@@ -245,6 +245,169 @@
     schedule();
   }
 
+  /* Fediverse share: the visitor's server is only known at runtime, so
+     the button stays hidden without JavaScript. */
+
+  const shareKey = "liftoff.fediverse.instance";
+  document.querySelectorAll("[data-fedi-share]").forEach((share) => {
+    const form = share.querySelector("form");
+    const input = form.querySelector("input");
+    input.value = localStorage.getItem(shareKey) || "";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      // Accepts "example.social", "https://example.social/" and "@user@example.social".
+      const host = input.value.trim().replace(/^https?:\/\//i, "").replace(/^@?[^@\s]+@/, "").replace(/\/.*$/, "");
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}(:\d+)?$/i.test(host)) {
+        input.setCustomValidity(input.placeholder);
+        input.reportValidity();
+        return;
+      }
+      input.setCustomValidity("");
+      localStorage.setItem(shareKey, host);
+      window.open(`https://${host}/share?text=${encodeURIComponent(share.dataset.text)}`, "_blank", "noopener");
+      share.querySelector("[popover]").hidePopover();
+    });
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    share.hidden = false;
+  });
+
+  /* Fediverse comments: replies load only on request, so the page does
+     not contact the post's server without the visitor's consent. Reply
+     HTML from remote servers is rebuilt from text, paragraphs, line
+     breaks and http(s) links only. */
+
+  const sanitizeReply = (html) => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const fragment = document.createDocumentFragment();
+    const walk = (node, parent) => {
+      node.childNodes.forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          parent.append(child.textContent);
+          return;
+        }
+        if (child.nodeType !== Node.ELEMENT_NODE) return;
+        const tag = child.tagName.toLowerCase();
+        let el = null;
+        if (tag === "p" || tag === "br") {
+          el = document.createElement(tag);
+        } else if (tag === "a" && /^https?:\/\//i.test(child.getAttribute("href") || "")) {
+          el = document.createElement("a");
+          el.href = child.getAttribute("href");
+          el.rel = "nofollow noopener ugc";
+        }
+        if (el) {
+          parent.append(el);
+          walk(child, el);
+        } else {
+          walk(child, parent);
+        }
+      });
+    };
+    walk(doc.body, fragment);
+    return fragment;
+  };
+
+  const safeUrl = (url) => (/^https?:\/\//i.test(url || "") ? url : "#");
+
+  const renderReply = (status, depth) => {
+    const li = document.createElement("li");
+    li.className = "fedi-comment";
+    li.dataset.depth = String(Math.min(depth, 3));
+    const head = document.createElement("div");
+    head.className = "fedi-comment__head";
+    const name = document.createElement("a");
+    name.className = "fedi-comment__name";
+    name.href = safeUrl(status.account.url);
+    name.rel = "nofollow noopener ugc";
+    name.textContent = status.account.display_name || status.account.username;
+    const handle = document.createElement("span");
+    handle.className = "fedi-comment__handle";
+    handle.textContent = `@${status.account.acct}`;
+    const time = document.createElement("a");
+    time.className = "fedi-comment__time";
+    time.href = safeUrl(status.url);
+    time.rel = "nofollow noopener ugc";
+    time.textContent = new Date(status.created_at).toLocaleDateString(root.lang || undefined, { dateStyle: "medium" });
+    head.append(name, handle, time);
+    const body = document.createElement("div");
+    body.className = "fedi-comment__body";
+    body.append(sanitizeReply(status.content));
+    li.append(head, body);
+    return li;
+  };
+
+  document.querySelectorAll("[data-fedi-comments]").forEach((section) => {
+    const button = section.querySelector('[data-action="load-comments"]');
+    const notice = section.querySelector(".fedi-comments__notice");
+    const status = section.querySelector(".fedi-comments__status");
+    const list = section.querySelector(".fedi-comments__list");
+    const { host, id } = section.dataset;
+    button.hidden = false;
+    notice.hidden = false;
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const res = await fetch(`https://${host}/api/v1/statuses/${encodeURIComponent(id)}/context`, {
+          headers: { accept: "application/json" },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        const { descendants } = await res.json();
+        const depthOf = new Map([[id, 0]]);
+        list.replaceChildren();
+        descendants
+          .filter((s) => s.visibility === "public" || s.visibility === "unlisted")
+          .forEach((s) => {
+            const depth = (depthOf.get(s.in_reply_to_id) ?? 0) + 1;
+            depthOf.set(s.id, depth);
+            list.append(renderReply(s, depth - 1));
+          });
+        status.textContent = list.children.length ? "" : section.dataset.empty;
+        button.hidden = true;
+        notice.hidden = true;
+      } catch (e) {
+        status.textContent = section.dataset.error;
+        button.disabled = false;
+      }
+    });
+  });
+
+  /* Fediverse media: the player replaces the poster only on click, so
+     the page contacts the media host only with the visitor's consent. */
+
+  document.querySelectorAll("[data-fedi-media]").forEach((media) => {
+    const button = media.querySelector('[data-action="play-media"]');
+    const note = media.querySelector(".fedi-card__media-note");
+    const { kind, src } = media.dataset;
+    if (!/^https:\/\//i.test(src || "")) return;
+    button.hidden = false;
+    note.hidden = false;
+    button.addEventListener("click", () => {
+      const poster = media.querySelector("img");
+      let player;
+      if (kind === "embed") {
+        player = document.createElement("iframe");
+        player.src = `${src}?autoplay=1`;
+        player.title = button.textContent.trim();
+        player.allow = "autoplay; fullscreen; picture-in-picture";
+        player.allowFullscreen = true;
+        player.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
+      } else {
+        player = document.createElement("video");
+        player.src = src;
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
+        if (poster) player.poster = poster.currentSrc || poster.src;
+      }
+      // Set through CSSOM, which a CSP without 'unsafe-inline' allows.
+      player.style.aspectRatio = poster && poster.naturalWidth
+        ? `${poster.naturalWidth} / ${poster.naturalHeight}`
+        : "16 / 9";
+      media.replaceChildren(player);
+      player.focus();
+    });
+  });
+
   /* Click delegation: theme toggle, mobile menu, code copy, funding
      banner, blueprint filter. */
 

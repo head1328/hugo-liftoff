@@ -1,0 +1,23 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Link, X-RateLimit-Limit, X-RateLimit-Remaining
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df196c98b22fee-MUC
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 12:23:42 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hQGKrdFOWhhyVYnO3ilUdLbzJo5nr4q1xugBxNCL%2F0EU92mSSNwWUXbgZ5GUUES11PFRBpZ%2FjT2Y4s0Ij0qKD8y6lLpQcjDmOMvok58in6n8MAydFKA2bL76EJFfCgqSdQ%3D%3D"}]}
+Server: cloudflare
+Vary: Accept-Encoding
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Etags-1: 0f2a74320ab208c1eaec5674f39b5dc6
+X-Etags-2: 0f2a74320ab208c1eaec5674f39b5dc6
+X-Frame-Options: SAMEORIGIN
+X-Ratelimit-Limit: 512
+X-Ratelimit-Remaining: 511
+X-Xss-Protection: 1; mode=block
+
+{"links":[{"href":"https://pixelfed.social/api/nodeinfo/2.0.json","rel":"http://nodeinfo.diaspora.software/ns/schema/2.0"},{"href":"https://pixelfed.social/i/actor","rel":"https://www.w3.org/ns/activitystreams#Application"}]}

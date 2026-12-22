@@ -1,0 +1,67 @@
+{{- /*
+Renders the dict built by the fediverse shortcode: url, icon, software,
+host, author (name, handle, avatar), title, text, image, media (kind,
+src, host), date, stats.
+
+The card is a block with an overlay link instead of one big <a>, so
+the play button can sit above it: a button inside a link is invalid.
+The button stays hidden without JavaScript.
+*/ -}}
+{{- $label := .title | default (.author | default dict).name | default .host -}}
+<div class="fedi-card">
+  <a class="fedi-card__link" href="{{ .url }}" rel="noopener" aria-label="{{ $label }}"></a>
+  <div class="fedi-card__head">
+    {{- with .author }}
+      {{- with .avatar }}
+        <img class="fedi-card__avatar" src="{{ .RelPermalink }}" alt="" width="48" height="48" loading="lazy">
+      {{- end }}
+      <div class="fedi-card__author">
+        <span class="fedi-card__name">{{ .name }}</span>
+        {{- with .handle }}<span class="fedi-card__handle">{{ . }}</span>{{ end }}
+      </div>
+    {{- else }}
+      <div class="fedi-card__author"><span class="fedi-card__name">{{ .host }}</span></div>
+    {{- end }}
+    <span class="fedi-card__platform" title="{{ .software | default "ActivityPub" | title }}">{{ partial "icon.html" .icon }}</span>
+  </div>
+  {{- with .title }}
+    <p class="fedi-card__title">{{ . }}</p>
+  {{- end }}
+  {{- with .text }}
+    <div class="fedi-card__text">
+      {{- range split . "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end -}}
+    </div>
+  {{- end }}
+  {{- with .media }}
+    <div class="fedi-card__media" data-fedi-media data-kind="{{ .kind }}" data-src="{{ .src }}">
+      {{- with $.image }}
+        <img class="fedi-card__image" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+      {{- end }}
+      <button class="fedi-card__play" type="button" data-action="play-media" hidden>
+        {{- partial "icon.html" "mdi:play" -}}
+        <span class="visually-hidden">{{ i18n "media_play" }}</span>
+      </button>
+      <p class="fedi-card__media-note" hidden>{{ i18n "media_privacy" (dict "Host" .host) }}</p>
+    </div>
+  {{- else }}
+    {{- with .image }}
+      <img class="fedi-card__image" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+    {{- end }}
+  {{- end }}
+  {{- if or .date .stats }}
+    <div class="repo-card__meta fedi-card__meta">
+      {{- with .date }}
+        <time datetime="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_medium" . }}</time>
+      {{- end }}
+      {{- range .stats }}
+        {{- if ne .count nil }}
+          <span class="repo-card__stat" title="{{ .label }}: {{ lang.FormatNumber 0 .count }}">
+            {{- partial "icon.html" .icon -}}
+            <span class="visually-hidden">{{ .label }}</span>
+            {{ partial "compact-number.html" .count }}
+          </span>
+        {{- end }}
+      {{- end }}
+    </div>
+  {{- end }}
+</div>

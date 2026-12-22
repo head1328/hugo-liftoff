@@ -1,0 +1,28 @@
+{{- /*
+Returns the software name a Fediverse host reports via NodeInfo, e.g.
+"mastodon", "peertube" or "loops". Empty if the host does not answer.
+
+  {{ $software := partialCached "fediverse-software.html" "chaos.social" "chaos.social" }}
+*/ -}}
+{{- $name := "" -}}
+{{- $opts := dict "headers" (dict "Accept" "application/json") -}}
+{{- with try (resources.GetRemote (printf "https://%s/.well-known/nodeinfo" .) $opts) -}}
+  {{- with .Value -}}
+    {{- with try (transform.Unmarshal .Content) -}}
+      {{- $href := "" -}}
+      {{- range .Value.links -}}
+        {{- if strings.Contains .rel "nodeinfo.diaspora.software/ns/schema" }}{{ $href = .href }}{{ end -}}
+      {{- end -}}
+      {{- with $href -}}
+        {{- with try (resources.GetRemote . $opts) -}}
+          {{- with .Value -}}
+            {{- with try (transform.Unmarshal .Content) -}}
+              {{- with .Value.software }}{{ $name = lower .name }}{{ end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $name -}}

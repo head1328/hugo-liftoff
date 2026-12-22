@@ -1,0 +1,23 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Link, X-RateLimit-Limit, X-RateLimit-Remaining
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df196d79252fee-MUC
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 12:23:45 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MbKclTvnSPqBIh4qI1%2F%2Bx3fOOKBLvtUG6tkasr%2FjLl7EZlHCh%2Bmy5WelM47CuG9rlGASt5IwNi%2BHUjuV4meT1slNVNQUBuChl%2FEJJUASQAQbO3msrPe2WpLrpQLjFgJ39Q%3D%3D"}]}
+Server: cloudflare
+Vary: Accept-Encoding
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Etags-1: 96b00cde8b639c580fb4c6582f8929bb
+X-Etags-2: 96b00cde8b639c580fb4c6582f8929bb
+X-Frame-Options: SAMEORIGIN
+X-Ratelimit-Limit: 512
+X-Ratelimit-Remaining: 510
+X-Xss-Protection: 1; mode=block
+
+{"metadata":{"nodeName":"pixelfed","software":{"homepage":"https://pixelfed.org","repo":"https://github.com/pixelfed/pixelfed"},"config":{"features":{"timelines":{"local":true,"network":true},"mobile_apis":true,"mobile_registration":false,"stories":true,"video":true,"import":{"instagram":false,"mastodon":false,"pixelfed":false},"groups":true,"starter_kits":true,"remote_starter_kits":true,"gifs":true,"protected_comments":true,"circles":true,"embeds":{"post":true,"profile":true}}}},"protocols":["activitypub"],"services":{"inbound":[],"outbound":[]},"software":{"name":"pixelfed","version":"0.16.0-beta.1"},"usage":{"localPosts":4035171,"localComments":0,"users":{"total":618499,"activeHalfyear":342030,"activeMonth":63749}},"version":"2.0","openRegistrations":false}

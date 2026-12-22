@@ -1,0 +1,26 @@
+HTTP/2.0 401 Unauthorized
+Accept-Ranges: none
+Alt-Svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+Cache-Control: private, no-store
+Content-Security-Policy: base-uri 'none'; default-src 'none'; frame-ancestors 'none'; font-src 'self' https://mastodon.social; img-src 'self' data: blob: https://mastodon.social https://files.mastodon.social; media-src 'self' data: https://mastodon.social https://files.mastodon.social; manifest-src 'self' https://mastodon.social; form-action 'none'; child-src 'self' blob: https://mastodon.social; worker-src 'self' blob: https://mastodon.social; connect-src 'self' data: blob: https://mastodon.social https://files.mastodon.social wss://streaming.mastodon.social; script-src 'self' https://mastodon.social 'wasm-unsafe-eval'; frame-src 'self' https:; style-src 'self' https://mastodon.social 'nonce-otoEwv9tPu/t5uvqmxCjIg=='
+Content-Type: application/json; charset=utf-8
+Date: Tue, 22 Dec 2026 12:23:41 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Mastodon
+Strict-Transport-Security: max-age=31557600
+Vary: Accept, Accept-Language, Cookie, Signature, X-Requested-With, Origin, accept-encoding
+Via: 1.1 varnish, 1.1 varnish
+X-Cache: MISS, MISS, MISS
+X-Cache-Hits: 0, 0, 0
+X-Content-Type-Options: nosniff
+X-Etags-1: c2f3afd043e962842e4fce00ceb5da5d
+X-Etags-2: c2f3afd043e962842e4fce00ceb5da5d
+X-Frame-Options: DENY
+X-Request-Id: 24d9d509-65d4-4d02-b116-d45458538e09
+X-Runtime: 0.075273
+X-Served-By: cache-fra-etou8220118-FRA, cache-fra-etou8220074-FRA, cache-muc13960-MUC
+X-Timer: S1797942221.012203,VS0,VE167
+X-Varied-Accept: application/activity+json
+X-Xss-Protection: 0
+
+{"error":"Request not signed"}

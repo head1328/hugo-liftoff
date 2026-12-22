@@ -1,0 +1,27 @@
+{{- /*
+Builds an author dict (name, handle, avatar) from a profile page's
+OpenGraph tags, for servers that refuse unsigned ActivityPub requests.
+Mastodon and Pixelfed title profiles as "Name (@user@host)" or
+"Name (@user)".
+
+  {{ $author := partial "fediverse-og-author.html" (dict "url" $profileURL "host" $host) }}
+*/ -}}
+{{- $author := false -}}
+{{- with partial "opengraph.html" .url -}}
+  {{- $name := .title | default $.host -}}
+  {{- $handle := "" -}}
+  {{- with findRESubmatch `^(.+?)\s*\((@[^)\s]+)\)` $name 1 -}}
+    {{- $name = index (index . 0) 1 -}}
+    {{- $handle = index (index . 0) 2 -}}
+    {{- if eq (len (split $handle "@")) 2 }}{{ $handle = printf "%s@%s" $handle $.host }}{{ end -}}
+  {{- end -}}
+  {{- $author = dict
+    "name" $name
+    "handle" $handle
+    "avatar" (partial "remote-image.html" (dict "url" .image "fill" "96x96"))
+    "description" (.description | default "")
+    "image" (.image | default "")
+    "type" (.type | default "")
+  -}}
+{{- end -}}
+{{- return $author -}}

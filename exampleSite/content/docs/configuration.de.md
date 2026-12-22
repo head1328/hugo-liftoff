@@ -247,6 +247,41 @@ obersten Ebene:
   linkText = "Zu den Release Notes"
 ```
 
+### Fediverse {#fediverse}
+
+```toml
+[params.fediverse]
+  creator = "@head@chaos.social"  # Meta-Tag fediverse:creator
+  share   = true                  # Teilen-Button unter Artikeln
+```
+
+`creator` setzt das Meta-Tag `fediverse:creator`. Teilt jemand einen
+Artikel auf Mastodon, nennt die Link-Vorschau diesen Account als
+Autor. Mastodon zeigt das nur an, wenn der Account die Domain der Site
+in seinen Profileinstellungen freigibt. Pro Seite
+lässt es sich mit `fediverse.creator` im Front Matter überschreiben.
+
+`share = true` ergänzt unter jedem Artikel einen Teilen-Button.
+Besucher geben ihren eigenen Server an und landen in dessen
+Teilen-Dialog, Titel und Link sind schon eingetragen. Der Button
+braucht JavaScript und bleibt ohne es ausgeblendet.
+
+Die Social-Links aus `params.social` tragen `rel="me"`. Verlinkt das
+Mastodon-Profil zurück auf die Site, zeigt Mastodon sie dort als
+verifiziert an.
+
+Kommentare sind Antworten auf einen Fediverse-Beitrag. Der Beitrag
+wird pro Artikel gesetzt:
+
+```toml
+[fediverse]
+  comments = "https://chaos.social/@head/117773224354483439"
+```
+
+Die Antworten laden erst auf Klick, direkt vom Server des Beitrags
+über die Mastodon-API (Mastodon, GoToSocial, Akkoma). Mit einer
+Content Security Policy muss dieser Server in `connect-src` stehen.
+
 ### Social-Links
 
 Erscheinen im Footer. `icon` ist ein Iconify-Bezeichner. Interne Pfade
@@ -349,6 +384,7 @@ Felder, die das Theme zusätzlich zu Hugos Standards liest.
 | `weight`      | Doku                | Reihenfolge im Index und Vor/Zurück  |
 | `tags`        | Artikel, Doku       | Taxonomie-Begriffe, verlinkt         |
 | `categories`  | Artikel             | Taxonomie-Begriffe, verlinkt         |
+| `fediverse`   | Artikel             | `creator` und `comments`, siehe [Fediverse](#fediverse) |
 | `mark`        | Blueprints          | Kürzel auf der Karte, sonst die ersten zwei Zeichen des Titels |
 | `filters`     | Blueprints          | Filter-Buttons im Index, keine Taxonomie |
 | `startFrom`   | Blueprints          | Optionaler Link zur passenden Referenzseite |

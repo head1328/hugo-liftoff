@@ -1,0 +1,23 @@
+HTTP/2.0 200 OK
+Content-Length: 227
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=30
+Content-Type: application/json; charset=utf-8
+Date: Tue, 22 Dec 2026 12:23:42 GMT
+Etag: W/"e3-i3Ed0yDfulBFcGDGhGpXalpMQoQ"
+Permissions-Policy: interest-cohort=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: nginx
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Tk: N
+X-Content-Type-Options: nosniff
+X-Etags-1: W/"e3-i3Ed0yDfulBFcGDGhGpXalpMQoQ"
+X-Etags-2: W/"e3-i3Ed0yDfulBFcGDGhGpXalpMQoQ"
+X-Frame-Options: DENY
+X-Powered-By: PeerTube
+X-Ratelimit-Limit: 200
+X-Ratelimit-Remaining: 199
+X-Ratelimit-Reset: 1797941663
+X-Request-Id: hyBnhtvoVDuZ8RM9ANGTfQ
+
+{"links":[{"rel":"http://nodeinfo.diaspora.software/ns/schema/2.0","href":"https://framatube.org/nodeinfo/2.0.json"},{"rel":"https://www.w3.org/ns/activitystreams#Application","href":"https://framatube.org/accounts/peertube"}]}

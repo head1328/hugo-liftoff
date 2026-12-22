@@ -1,0 +1,20 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Link, ETag
+Alt-Svc: h3=":443"; ma=86400
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df1965febe2205-MUC
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 12:23:41 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MYNUIK0qVmlO7vlEbit9nOv7sGoUhPIvcqzAZruVH8vU3BpwZzy9I%2BYguTlh3uQtos1zwYYbL9LgLFWBOH3IeIvnc%2BNpmSLpoUtcRSLSHnoJrUb5BoKxkNcAZaFu6Q%3D%3D"}]}
+Server: cloudflare
+Vary: Accept-Encoding
+X-Content-Type-Options: nosniff
+X-Etags-1: ab8c587308896865988c07d114d70652
+X-Etags-2: ab8c587308896865988c07d114d70652
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+
+{"links":[{"rel":"http:\/\/nodeinfo.diaspora.software\/ns\/schema\/2.0","href":"https:\/\/loops.video\/nodeinfo\/2.0"},{"rel":"http:\/\/nodeinfo.diaspora.software\/ns\/schema\/2.1","href":"https:\/\/loops.video\/nodeinfo\/2.1"}]}

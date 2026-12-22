@@ -1,0 +1,23 @@
+HTTP/2.0 200 OK
+Content-Length: 3211
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=412
+Content-Type: application/json; charset=utf-8; profile="http://nodeinfo.diaspora.software/ns/schema/2.0#"
+Date: Tue, 22 Dec 2026 12:23:42 GMT
+Etag: W/"c8b-ozj7C/yNxAAOU20/ZM7ddWU8r+E"
+Permissions-Policy: interest-cohort=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: nginx
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Tk: N
+X-Content-Type-Options: nosniff
+X-Etags-1: W/"c8b-ozj7C/yNxAAOU20/ZM7ddWU8r+E"
+X-Etags-2: W/"c8b-ozj7C/yNxAAOU20/ZM7ddWU8r+E"
+X-Frame-Options: DENY
+X-Powered-By: PeerTube
+X-Ratelimit-Limit: 500
+X-Ratelimit-Remaining: 499
+X-Ratelimit-Reset: 1797942044
+X-Request-Id: iAoDgiVa1jD89vWJrPkodY
+
+{"version":"2.0","software":{"name":"peertube","version":"9.0.1"},"protocols":["activitypub"],"services":{"inbound":[],"outbound":["atom1.0","rss2.0"]},"openRegistrations":false,"usage":{"users":{"total":9,"activeMonth":4,"activeHalfyear":5},"localPosts":935,"localComments":2},"metadata":{"taxonomy":{"postsName":"Videos"},"nodeName":"Framatube","nodeDescription":"PeerTube platform dedicated to Framasoft's videos.","nodeConfig":{"search":{"remoteUri":{"users":true,"anonymous":false}},"plugin":{"registered":[{"npmName":"peertube-plugin-matomo","name":"matomo","version":"1.0.4","description":"Matomo plugin that tracks page views on a PeerTube instance.","clientScripts":{"dist/common-client-plugin.js":{"script":"dist/common-client-plugin.js","scopes":["common"]},"dist/embed-client-plugin.js":{"script":"dist/embed-client-plugin.js","scopes":["embed"]}}},{"npmName":"peertube-plugin-livechat","name":"livechat","version":"15.0.0","description":"PeerTube plugin livechat: create chat rooms for your Peertube lives! Comes with many features: federation, moderation tools, chat bot, chat persistence, OBS integration, ...","clientScripts":{"dist/client/common-client-plugin.js":{"script":"dist/client/common-client-plugin.js","scopes":["common"]},"dist/client/admin-plugin-client-plugin.js":{"script":"dist/client/admin-plugin-client-plugin.js","scopes":["admin-plugin"]}}},{"npmName":"peertube-plugin-logo-framasoft","name":"logo-framasoft","version":"0.0.4","description":"Framasoft logo on PeerTube.","clientScripts":{"client/common-client-plugin.js":{"script":"client/common-client-plugin.js","scopes":["common"]}}},{"npmName":"peertube-plugin-akismet","name":"akismet","version":"0.5.0","description":"Reject local comments, remote comments and registrations, and report spam account/channel profiles based on Akismet service","clientScripts":{"dist/common-client-plugin.js":{"script":"dist/common-client-plugin.js","scopes":["common"]}}}]},"theme":{"registered":[{"npmName":"peertube-theme-framasoft","name":"framasoft","version":"1.0.2","description":"PeerTube Framasoft theme","css":["assets/style.css"],"clientScripts":{}}],"default":"framasoft"},"email":{"enabled":true},"contactForm":{"enabled":false},"transcoding":{"hls":{"enabled":true},"web_videos":{"enabled":false},"enabledResolutions":[0,240,360,480,720,1080]},"live":{"enabled":true,"transcoding":{"enabled":true,"enabledResolutions":[720]}},"import":{"videos":{"http":{"enabled":true},"torrent":{"enabled":false}}},"autoBlacklist":{"videos":{"ofUsers":{"enabled":false}}},"avatar":{"file":{"size":{"max":8388608},"extensions":[".png",".jpeg",".jpg",".gif",".webp"]}},"video":{"image":{"extensions":[".png",".jpg",".jpeg",".webp"],"size":{"max":8388608}},"file":{"extensions":[".webm",".ogv",".ogg",".mp4",".mkv",".mov",".qt",".mqv",".m4v",".flv",".f4v",".wmv",".avi",".3gp",".3gpp",".3g2",".3gpp2",".nut",".mts",".ts",".m2ts",".mpv",".m2v",".m1v",".mpg",".mpe",".mpeg",".vob",".mxf",".mp3",".wma",".wav",".flac",".aac",".m4a",".m4b",".ac3"]}},"videoCaption":{"file":{"size":{"max":20971520},"extensions":[".vtt",".srt"]}},"user":{"videoQuota":-1,"videoQuotaDaily":-1},"trending":{"videos":{"intervalDays":7}},"tracker":{"enabled":true}}}}

@@ -1,0 +1,32 @@
+{{- /*
+Comments from replies to a Fediverse post. Set the post per page:
+
+  [fediverse]
+    comments = "https://chaos.social/@head/117773224354483439"
+
+Replies load in the browser only after a click, straight from the
+post's server via the Mastodon API (Mastodon, GoToSocial, Akkoma).
+With a Content Security Policy, that host needs a connect-src entry.
+Without JavaScript only the reply link remains.
+*/ -}}
+{{- with (.Params.fediverse | default dict).comments }}
+  {{- $u := urls.Parse . -}}
+  {{- $id := path.Base $u.Path -}}
+  <section class="fedi-comments" data-fedi-comments
+    data-host="{{ $u.Host }}" data-id="{{ $id }}"
+    data-empty="{{ i18n "comments_empty" }}"
+    data-error="{{ i18n "comments_error" }}">
+    <h2 class="fedi-comments__title">{{ i18n "comments" }}</h2>
+    <p class="fedi-comments__intro">{{ i18n "comments_intro" }}</p>
+    <div class="fedi-comments__actions">
+      <a class="btn btn--primary btn--sm" href="{{ . }}" rel="noopener">
+        {{- partial "icon.html" "simple-icons:mastodon" -}}
+        {{ i18n "comments_reply" }}
+      </a>
+      <button class="btn btn--secondary btn--sm" type="button" data-action="load-comments" hidden>{{ i18n "comments_load" }}</button>
+    </div>
+    <p class="fedi-comments__notice" hidden>{{ i18n "comments_privacy" (dict "Host" $u.Host) }}</p>
+    <p class="fedi-comments__status" role="status"></p>
+    <ol class="fedi-comments__list"></ol>
+  </section>
+{{- end }}

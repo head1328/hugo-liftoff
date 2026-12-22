@@ -1,0 +1,17 @@
+{{- /*
+Fetches an ActivityPub object (post, video, profile) by its public URL.
+Returns the decoded object, or false when the server refuses unsigned
+requests (authorized fetch) or does not speak ActivityPub.
+*/ -}}
+{{- $obj := false -}}
+{{- $opts := dict "headers" (dict "Accept" "application/activity+json") -}}
+{{- with try (resources.GetRemote . $opts) -}}
+  {{- with .Value -}}
+    {{- with try (transform.Unmarshal .Content) -}}
+      {{- if and (not .Err) (reflect.IsMap .Value) -}}
+        {{- if .Value.type }}{{ $obj = .Value }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $obj -}}

@@ -1,0 +1,20 @@
+{{- /*
+Reads og:title, og:description, og:image and og:type from a page at
+build time.
+Fallback for Fediverse servers that refuse unsigned ActivityPub
+requests, such as pixelfed.social.
+*/ -}}
+{{- $og := dict -}}
+{{- with try (resources.GetRemote .) -}}
+  {{- with .Value -}}
+    {{- $html := .Content -}}
+    {{- range $key := slice "title" "description" "image" "type" -}}
+      {{- $m := findRESubmatch (printf `<meta[^>]+property="og:%s"[^>]+content="([^"]*)"` $key) $html 1 -}}
+      {{- if not $m -}}
+        {{- $m = findRESubmatch (printf `<meta[^>]+content="([^"]*)"[^>]+property="og:%s"` $key) $html 1 -}}
+      {{- end -}}
+      {{- with $m }}{{ $og = merge $og (dict $key (index (index . 0) 1 | htmlUnescape)) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $og -}}

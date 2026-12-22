@@ -1,0 +1,22 @@
+HTTP/2.0 200 OK
+Content-Length: 2654
+Access-Control-Allow-Origin: *
+Content-Type: application/activity+json; charset=utf-8
+Date: Tue, 22 Dec 2026 12:23:42 GMT
+Etag: W/"a5e-OEFutWWNunMIUZj+pbJ1EBhUEXY"
+Permissions-Policy: interest-cohort=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: nginx
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Tk: N
+X-Content-Type-Options: nosniff
+X-Etags-1: W/"a5e-OEFutWWNunMIUZj+pbJ1EBhUEXY"
+X-Etags-2: W/"a5e-OEFutWWNunMIUZj+pbJ1EBhUEXY"
+X-Frame-Options: DENY
+X-Powered-By: PeerTube
+X-Ratelimit-Limit: 500
+X-Ratelimit-Remaining: 497
+X-Ratelimit-Reset: 1797942224
+X-Request-Id: ph6tp9q42APZK2sLzPLrvL
+
+{"@context":["https://www.w3.org/ns/activitystreams","https://w3id.org/security/v1",{"RsaSignature2017":"https://w3id.org/security#RsaSignature2017"},{"pt":"https://joinpeertube.org/ns#","sc":"http://schema.org/","playerSettings":"pt:playerSettings","playlists":{"@id":"pt:playlists","@type":"@id"},"support":{"@type":"sc:Text","@id":"pt:support"},"lemmy":"https://join-lemmy.org/ns#","postingRestrictedToMods":"lemmy:postingRestrictedToMods","toot":"http://joinmastodon.org/ns#","indexable":"toot:indexable","discoverable":"toot:discoverable","email":"sc:email"}],"type":"Person","id":"https://framatube.org/accounts/framasoft","following":"https://framatube.org/accounts/framasoft/following","followers":"https://framatube.org/accounts/framasoft/followers","playlists":"https://framatube.org/accounts/framasoft/playlists","inbox":"https://framatube.org/accounts/framasoft/inbox","outbox":"https://framatube.org/accounts/framasoft/outbox","preferredUsername":"framasoft","name":"Framasoft","endpoints":{"sharedInbox":"https://framatube.org/inbox"},"publicKey":{"id":"https://framatube.org/accounts/framasoft#main-key","owner":"https://framatube.org/accounts/framasoft","publicKeyPem":"-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuRh3frgIg866D0y0FThp\nSUkJImMcHGkUvpYQYv2iUgarZZtEbwT8PfQf0bJazy+cP8KqQmMDf5PBhT7dfdny\nf/GKGMw9Olc+QISeKDj3sqZ3Csrm4KV4avMGCfth6eSU7LozojeSGCXdUFz/8UgE\nfhV4mJjEX/FbwRYoKlagv5rY9mkX5XomzZU+z9j6ZVXyofwOwJvmI1hq0SYDv2bc\neB/RgIh/H0nyMtF8o+0CT42FNEET9j9m1BKOBtPzwZHmitKRkEmui5cK256s1laB\nT61KHpcD9gQKkQ+I3sFEzCBUJYfVo6fUe+GehBZuAfq4qDhd15SfE4K9veDscDFI\nTwIDAQAB\n-----END PUBLIC KEY-----"},"published":"2018-03-01T15:16:17.118Z","indexable":true,"discoverable":true,"icon":[{"type":"Image","mediaType":"image/png","height":120,"width":120,"url":"https://framatube.org/lazy-static/avatars/18f94f9f-b042-4e96-a9ca-14bbdf96cf9c.png"},{"type":"Image","mediaType":"image/png","height":1500,"width":1500,"url":"https://framatube.org/lazy-static/avatars/5bcda318-5274-4682-9220-307f378f4382.png"},{"type":"Image","mediaType":"image/png","height":600,"width":600,"url":"https://framatube.org/lazy-static/avatars/3673fac2-f1d4-4d2d-b898-a99c4fbd70d0.png"},{"type":"Image","mediaType":"image/png","height":48,"width":48,"url":"https://framatube.org/lazy-static/avatars/9a70edb0-3eed-4f84-8d72-e5e6632b513a.png"}],"url":[{"type":"Link","mediaType":"text/html","href":"https://framatube.org/a/framasoft/video-channels"},{"type":"Link","mediaType":"text/html","href":"https://framatube.org/a/framasoft"},{"type":"Link","mediaType":"text/html","href":"https://framatube.org/accounts/framasoft"}],"summary":null}

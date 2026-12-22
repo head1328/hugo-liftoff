@@ -1,0 +1,66 @@
+HTTP/2.0 200 OK
+Alt-Svc: h3=":443"; ma=86400
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df2fc4be739358-MUC
+Content-Type: text/html; charset=utf-8
+Date: Tue, 22 Dec 2026 12:38:58 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=oV8qN2W%2BfFXlJyGB4eLni6xTAUp5Hrm7X4OJfBXrj1hqC8DYC07vAjG7U61U5TQkcThoXwjqoZ1d20LqLB3jyFS0yUA46GUvN1ZQASGzN5qL6nGkKhhP0mvq5ARLzQ%3D%3D"}]}
+Server: cloudflare
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Imd6OUQzdWhBd1hBWGFRMUtuNUlJTGc9PSIsInZhbHVlIjoicUZ4cXFhNHh4cUVIMVNHNWk3TUtjeWNNRlM1WTMzTEttMHMxYVVmRDU1RGQvWVdQRERmQzVsS1hpWnhzeGtFVFdzRG83UmwvazdhMFJ5STZBdTJYeUtxUDF3UFB1R3phZWozVkZsbFRNNWJzbWNkZmI2aldsTUpMOEV3NlU2dE8iLCJtYWMiOiJkNDFlYTU5NzQyMGNiOGU0YjIzNDQ2OWRhNGE3ZTUzM2ZmMzcxMzU1MDZlODc0YWIwNzdlOTU2NzdjOWEyY2QyIiwidGFnIjoiIn0%3D; expires=Sun, 27 Dec 2026 12:38:58 GMT; Max-Age=432000; path=/; domain=.loops.video; secure; samesite=lax
+Set-Cookie: loops_session=eyJpdiI6InpKdUYxQTdoMUVFTVE3TUg2eHBoRWc9PSIsInZhbHVlIjoiaUdZZncxM1pEaXpHWVRpVmtycytJSmhsRk1nbzc0OFBxYThJQWpOekMwZExwN2Z1RUhnR0VmQ3hlYkVEN2lwSUNKTFhIcEh3ZGYyQUlNRkYzbklhaXRvZERYL1I3YkhJZHFweHB2SXM0NU9JWGMzWER3M0dHT2NFWXVkQUFiTjEiLCJtYWMiOiI5MWMwODI3YjEyMDQ5NzVlZmUzY2E4MzY0YzI3MGVlNjY3YmNkNGYxNGQ5MzAwODcyOTJlMjMwZmEzZjQ0OTRlIiwidGFnIjoiIn0%3D; expires=Sun, 27 Dec 2026 12:38:58 GMT; Max-Age=432000; path=/; domain=.loops.video; secure; httponly; samesite=lax
+Vary: Accept-Encoding
+X-Content-Type-Options: nosniff
+X-Etags-1: 172b5474f29081f565ab1ded215f34bd
+X-Etags-2: 172b5474f29081f565ab1ded215f34bd
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Hello World ✨ #loops #fyp... - @loops | Loops.video</title>
+    <link rel="icon" href="https://loops.video/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://loops.video/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://loops.video/apple-touch-icon.png">
+    <meta name="app-version" content="73a3813ae6d711f34b6e2e75f24ca7bc">
+    <link rel="preload" href="https://loops.video/build/assets/boxicons-CeGEncwm.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="author" content="loops (@loops)">
+    <meta property="article:author" content="https://loops.video/@loops" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://loops.video/nav-logo.png" />
+    <meta name="description" content="Hello World ✨ #loop... • 100 likes • 0 comments">
+    <meta property="og:title" content="Hello World ✨ #loops #fyp... - @loops | Loops.video" />
+    <meta property="og:description" content="Hello World ✨ #loop... • 100 likes • 0 comments" />
+    <meta property="og:type" content="video" />
+    <meta property="og:url" content="https://loops.video/v/eYxjNmqx7s" />
+    <meta property="og:image" content="https://loopsusercontent.com/videos/79166405735485440/269236571929711068/thumb_lAOd9uCK.webp" />
+    <meta property="og:video" content="https://loopsusercontent.com/videos/79166405735485440/269236571929711068/YECoSkhwEFSTeF3Ak2d1b1VjIH4yny0ceETUpA8l.720p.mp4" />
+    <meta property="og:video:width" content="1280">
+    <meta property="og:video:height" content="720">
+    <meta property="og:video:duration" content="26">
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="video:release_date" content="2026-04-10T10:11:53+00:00" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hello World ✨ #loops #fyp... - @loops | Loops.video" />
+    <meta name="twitter:description" content="Hello World ✨ #loop... • 100 likes • 0 comments" />
+    <meta name="twitter:image" content="https://loopsusercontent.com/videos/79166405735485440/269236571929711068/thumb_lAOd9uCK.webp" />
+    
+    <link rel="preload" as="style" href="https://loops.video/build/assets/app-CPB8f6Hv.css" /><link rel="preload" as="style" href="https://loops.video/build/assets/fonts-MRt9TmZ4.css" /><link rel="preload" as="style" href="https://loops.video/build/assets/next-fjgcYsVZ.css" /><link rel="modulepreload" as="script" href="https://loops.video/build/assets/app-4JTghTwi.js" /><link rel="modulepreload" as="script" href="https://loops.video/build/assets/vendor-core-CvELcglB.js" /><link rel="stylesheet" href="https://loops.video/build/assets/app-CPB8f6Hv.css" /><link rel="stylesheet" href="https://loops.video/build/assets/fonts-MRt9TmZ4.css" /><link rel="stylesheet" href="https://loops.video/build/assets/next-fjgcYsVZ.css" /><script type="module" src="https://loops.video/build/assets/app-4JTghTwi.js"></script>    
+
+    <script type="text/javascript">
+    window.appConfig = {"app":{"name":"Loops.video","url":"https:\/\/loops.video","description":"The flagship Loops server, a new creative community for sharing videos and going viral."},"branding":{"logo":"","favicon":"","customCSS":""},"media":{"max_video_size":40,"max_video_duration":180,"allowed_video_formats":["mp4","mov","m4v"]},"fyf":true,"registration":false,"registration_mode":"closed","federation":true,"pushNotifications":false,"starterKits":true,"atomFeeds":true,"app_version":"1.0.0-beta.15","hasKlipy":true};
+    window._navi = [];
+    window.appCaptcha = {"enabled":true,"provider":"turnstile","siteKey":"0x4AAAAAAAyXkOaGvV986IOc"};
+    </script>
+</head>
+
+<body class="bg-white dark:bg-slate-950">
+    <main id="app">
+        <router-view></router-view>
+    </main>
+</body>
+</html>
