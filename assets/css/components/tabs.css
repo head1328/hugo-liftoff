@@ -12,7 +12,9 @@
 
 .tabs__nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   background-color: var(--color-bg-surface-2);
   border-bottom: 1px solid var(--color-border);
   gap: 0;
@@ -31,8 +33,16 @@
   border-bottom: 2px solid transparent;
   transition: color var(--transition-base), border-color var(--transition-base);
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: var(--space-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .tabs__label {
+    padding-inline: var(--space-3);
+  }
 }
 
 .tabs__label svg {
