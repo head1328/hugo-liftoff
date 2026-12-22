@@ -85,7 +85,7 @@ patches.
 German and English i18n strings shipped. Add more languages by
 dropping a YAML file into `i18n/`.
 {{< /feature-card >}}
-{{< feature-card title="Fira Code" icon="mdi:format-letter-case" url="/docs/configuration" >}}
+{{< feature-card title="Fira Code" icon="mdi:format-letter-case" url="/docs/customization/#code-font" >}}
 Bundled programming font with ligatures. Code blocks read like the
 editor you write them in, not like a generic monospaced fallback.
 {{< /feature-card >}}

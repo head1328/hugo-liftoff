@@ -113,6 +113,23 @@ Wer einfach alles umfärben will, ohne ein Schema anzulegen, lässt
 > statt die ganze Datei neu zu definieren. So bekommst du spätere
 > Ergänzungen weiterhin mit.
 
+## Code-Schrift {#code-font}
+
+Codeblöcke nutzen Fira Code, eine Programmierschrift mit Ligaturen:
+`->`, `!=` oder `>=` erscheinen als ein Zeichen. Das Theme liefert sie
+aus `static/fonts/` selbst aus, lateinischer Zeichensatz in normal und
+fett, Besucher laden also nichts von Dritten. Lizenz ist die SIL Open
+Font License 1.1, siehe `static/fonts/OFL.txt`.
+
+Für eine andere Schrift lädst du sie im eigenen CSS und setzt das
+Token:
+
+```css
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+```
+
 ## Eigenes JS
 
 Lege Skripte unter `assets/js/custom.js` ab. Das Bundle wird per

@@ -86,3 +86,5 @@ make serve
 ## License
 
 MIT, see [LICENSE](./LICENSE). Authors in [AUTHORS](./AUTHORS).
+The bundled Fira Code font is licensed under the SIL Open Font License
+1.1, see [static/fonts/OFL.txt](./static/fonts/OFL.txt).

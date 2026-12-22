@@ -113,6 +113,22 @@ above.
 > lines you want to change into your own `custom.css` rather than
 > redefining the whole file, so you keep future additions.
 
+## Code font {#code-font}
+
+Code blocks use Fira Code, a programming font with ligatures: `->`,
+`!=` or `>=` render as single glyphs. The theme ships it from
+`static/fonts/`, Latin subset in regular and bold, so visitors load
+nothing from third parties. It is licensed under the SIL Open Font
+License 1.1, see `static/fonts/OFL.txt`.
+
+To use another font, load it in your custom CSS and set the token:
+
+```css
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+```
+
 ## Custom JS
 
 Place scripts at `assets/js/custom.js` in your project. The bundle is
