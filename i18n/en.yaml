@@ -44,3 +44,20 @@ repo_forks: Forks
 repo_likes: Likes
 repo_downloads: Downloads
 repo_version: Latest version
+fedi_boosts: Boosts
+fedi_views: Views
+fedi_followers: Followers
+fedi_posts: Posts
+share_fediverse: Share on the Fediverse
+share_instance: Your server
+share_submit: Share
+share_hint: "Opens the share dialog of your server, for example mastodon.social."
+comments: Comments
+comments_intro: Comments are replies to this post in the Fediverse.
+comments_reply: Reply in the Fediverse
+comments_load: Load comments
+comments_privacy: "Loads the replies from {{ .Host }}."
+comments_empty: No replies yet.
+comments_error: The replies could not be loaded.
+media_play: Play video
+media_privacy: "Plays from {{ .Host }}"

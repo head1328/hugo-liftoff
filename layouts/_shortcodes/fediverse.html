@@ -1,0 +1,118 @@
+{{- /*
+Card for a Fediverse post, video or profile, fetched at build time.
+Works with any ActivityPub server: Mastodon, Loops, PeerTube, Pixelfed,
+Misskey and others. Servers that refuse unsigned requests fall back to
+the page's OpenGraph tags. Images are downloaded and served locally.
+MP4 videos (Loops, Mastodon) and PeerTube embeds load only on click.
+
+  {{< fediverse url="https://mastodon.social/@Mastodon/117746010667745733" >}}
+  {{< fediverse url="https://mastodon.social/@Mastodon" >}}
+*/ -}}
+{{- $url := .Get "url" -}}
+{{- if not $url -}}
+  {{- errorf "liftoff: fediverse shortcode in %s needs a url" .Page.File.Path -}}
+{{- end -}}
+{{- $host := (urls.Parse $url).Host -}}
+{{- $software := partialCached "fediverse-software.html" $host $host -}}
+{{- $icons := dict
+  "mastodon" "simple-icons:mastodon"
+  "peertube" "simple-icons:peertube"
+  "pixelfed" "simple-icons:pixelfed"
+  "misskey" "simple-icons:misskey"
+  "lemmy" "simple-icons:lemmy"
+  "pleroma" "simple-icons:pleroma"
+-}}
+{{- $card := dict "url" $url "host" $host "icon" (index $icons $software | default "simple-icons:activitypub") "software" $software -}}
+{{- $actorTypes := slice "Person" "Service" "Group" "Organization" "Application" -}}
+{{- $imageURL := "" -}}
+
+{{- with partial "fediverse-object.html" $url -}}
+  {{- $obj := . -}}
+  {{- $actor := $obj -}}
+  {{- $isProfile := in $actorTypes $obj.type -}}
+  {{- if not $isProfile -}}
+    {{- $ref := $obj.attributedTo -}}
+    {{- if reflect.IsSlice $ref -}}
+      {{- range first 1 (where $ref "type" "Person") }}{{ $ref = . }}{{ end -}}
+      {{- if reflect.IsSlice $ref }}{{ range first 1 $ref }}{{ $ref = . }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- if reflect.IsMap $ref }}{{ $ref = $ref.id }}{{ end -}}
+    {{- $actor = partial "fediverse-object.html" $ref -}}
+  {{- end -}}
+
+  {{- with $actor -}}
+    {{- $avatar := partial "remote-image.html" (dict "url" (partial "ap-url.html" .icon) "fill" "96x96") -}}
+    {{- $card = merge $card (dict "author" (dict
+      "name" (.name | default .preferredUsername)
+      "handle" (printf "@%s@%s" .preferredUsername (urls.Parse .id).Host)
+      "avatar" $avatar
+    )) -}}
+  {{- else -}}
+    {{- /* Some servers, e.g. mastodon.social, serve posts but not actors unsigned. */ -}}
+    {{- with $obj.attributedTo -}}
+      {{- if eq (printf "%T" .) "string" -}}
+        {{- with partial "fediverse-og-author.html" (dict "url" . "host" (urls.Parse .).Host) -}}
+          {{- $card = merge $card (dict "author" .) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $card = merge $card (dict "url" (partial "ap-url.html" $obj.url | default $url)) -}}
+  {{- $html := cond $isProfile ($obj.summary | default "") ($obj.content | default "") -}}
+  {{- if eq $obj.mediaType "text/markdown" }}{{ $html = $html | markdownify | string }}{{ end -}}
+  {{- $card = merge $card (dict "text" ($html | replaceRE `(?i)</p>|<br\s*/?>` "\n" | plainify | htmlUnescape | strings.TrimSpace | truncate 400)) -}}
+
+  {{- if $isProfile -}}
+    {{- $stats := slice -}}
+    {{- range $key, $label := dict "followers" (i18n "fedi_followers") "outbox" (i18n "fedi_posts") -}}
+      {{- with index $obj $key -}}
+        {{- with partial "fediverse-object.html" . -}}
+          {{- if ne .totalItems nil -}}
+            {{- $stats = $stats | append (dict "icon" (cond (eq $key "followers") "mdi:account-multiple-outline" "mdi:message-text-outline") "count" .totalItems "label" $label) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $card = merge $card (dict "stats" $stats) -}}
+  {{- else -}}
+    {{- with $obj.name }}{{ if eq (printf "%T" .) "string" }}{{ $card = merge $card (dict "title" .) }}{{ end }}{{ end -}}
+    {{- with $obj.published }}{{ $card = merge $card (dict "date" (time.AsTime .)) }}{{ end -}}
+    {{- $stats := slice -}}
+    {{- if reflect.IsMap $obj.likes }}{{ $stats = $stats | append (dict "icon" "mdi:star-outline" "count" $obj.likes.totalItems "label" (i18n "repo_likes")) }}{{ end -}}
+    {{- if reflect.IsMap $obj.shares }}{{ $stats = $stats | append (dict "icon" "mdi:repeat" "count" $obj.shares.totalItems "label" (i18n "fedi_boosts")) }}{{ end -}}
+    {{- with $obj.views }}{{ $stats = $stats | append (dict "icon" "mdi:eye-outline" "count" . "label" (i18n "fedi_views")) }}{{ end -}}
+    {{- $card = merge $card (dict "stats" $stats) -}}
+    {{- if not $obj.sensitive -}}
+      {{- $attachments := $obj.attachment | default slice -}}
+      {{- if reflect.IsMap $attachments }}{{ $attachments = slice $attachments }}{{ end -}}
+      {{- range $attachments -}}
+        {{- if and (not $imageURL) (strings.HasPrefix (.mediaType | default "") "image/") }}{{ $imageURL = partial "ap-url.html" . }}{{ end -}}
+      {{- end -}}
+      {{- if not $imageURL }}{{ $imageURL = partial "ap-url.html" $obj.icon }}{{ end -}}
+      {{- if and (not $imageURL) $obj.attachment }}{{ $imageURL = (partial "opengraph.html" $url).image | default "" }}{{ end -}}
+      {{- $media := false -}}
+      {{- range $attachments -}}
+        {{- if and (not $media) (eq (.mediaType | default "") "video/mp4") -}}
+          {{- with partial "ap-url.html" . }}{{ $media = dict "kind" "video" "src" . }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if and (not $media) (eq $software "peertube") (eq $obj.type "Video") $obj.uuid -}}
+        {{- $media = dict "kind" "embed" "src" (printf "https://%s/videos/embed/%s" $host $obj.uuid) -}}
+      {{- end -}}
+      {{- with $media }}{{ $card = merge $card (dict "media" (merge . (dict "host" (urls.Parse .src).Host))) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with partial "fediverse-og-author.html" (dict "url" $url "host" $host) -}}
+    {{- $card = merge $card (dict "author" . "text" .description) -}}
+    {{- if ne .type "profile" }}{{ $imageURL = .image }}{{ end -}}
+  {{- else -}}
+    {{- warnf "liftoff: %s answers neither ActivityPub nor OpenGraph" $url -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $imageURL -}}
+  {{- with partial "remote-image.html" (dict "url" . "fit" "800x800") }}{{ $card = merge $card (dict "image" .) }}{{ end -}}
+{{- end -}}
+{{- partial "fediverse-card.html" $card -}}

@@ -1,0 +1,19 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Link, ETag
+Alt-Svc: h3=":443"; ma=86400
+Cache-Control: no-cache, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df1966aedd2205-MUC
+Content-Type: application/json; profile="http://nodeinfo.diaspora.software/ns/schema/2.1#"
+Date: Tue, 22 Dec 2026 12:23:41 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZoG4xdm8j4KxfL0qsy2ckCg92o3%2FPLcEY982LRNcc0qqms1jQWi%2BuuqIpXPEJKiy2aeL0tAjJH5tVvyR9%2Fd3t%2F4U0xG96Nyo%2BbKMfNmeYcMtvTcyNXWQFjiKE8UwTw%3D%3D"}]}
+Server: cloudflare
+X-Content-Type-Options: nosniff
+X-Etags-1: ccedb1d25e5dcf6b9dac8c2466a77b93
+X-Etags-2: ccedb1d25e5dcf6b9dac8c2466a77b93
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+
+{"version":"2.1","software":{"name":"loops","version":"1.0.0-beta.15","repository":"https:\/\/github.com\/joinloops\/loops-server","homepage":"https:\/\/joinloops.org"},"protocols":["activitypub"],"services":{"outbound":[],"inbound":[]},"usage":{"users":{"total":49368,"activeMonth":4651,"activeHalfyear":12844},"localPosts":65842},"openRegistrations":false,"metadata":{"nodeName":"Loops.video","nodeDescription":"The flagship Loops server, a new creative community for sharing videos and going viral.","loops":{"migration":{"version":1,"inbound":true,"outbound":true,"transit":["https:\/\/transit.loopsplatform.com"]}}}}

@@ -40,6 +40,11 @@
 <meta name="twitter:description" content="{{ . }}">
 {{- end }}
 
+{{- /* Mastodon credits this account in link previews. */ -}}
+{{- with or (.Params.fediverse | default dict).creator (site.Params.fediverse | default dict).creator }}
+<meta name="fediverse:creator" content="{{ . }}">
+{{- end }}
+
 {{- /* Favicons */ -}}
 {{ partial "favicons.html" . }}
 

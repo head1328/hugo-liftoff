@@ -30,6 +30,10 @@ enableEmoji = false
   attention       = "heartbeat"
   attentionRepeat = "10s"
 
+[params.fediverse]
+  creator = "@head@chaos.social"
+  share   = true
+
 [params.announcement]
   icon        = "mdi:information-outline"
   text        = "This is the Liftoff demo site. All content is sample material."
@@ -161,6 +165,10 @@ Anytown, Germany
     tabWidth = 2
   [markup.goldmark.renderer]
     unsafe = true
+
+[security.http]
+  # Lets the fediverse shortcode read ActivityPub responses.
+  mediaTypes = ['^application/activity\+json']
 
 [caches]
   # Committed, so CI builds do not hit the rate-limited Iconify API.

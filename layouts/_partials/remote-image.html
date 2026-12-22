@@ -1,0 +1,26 @@
+{{- /*
+Downloads a remote image at build time and returns a local resource,
+scaled to fit the given size. Returns false on any failure. Remote
+images would otherwise need an img-src exception in the CSP.
+
+  {{ $img := partial "remote-image.html" (dict "url" $url "fit" "800x800") }}
+  {{ $img := partial "remote-image.html" (dict "url" $url "fill" "96x96") }}
+*/ -}}
+{{- $img := false -}}
+{{- with .url -}}
+  {{- with try (resources.GetRemote .) -}}
+    {{- with .Value -}}
+      {{- if and (eq .MediaType.MainType "image") (in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType) -}}
+        {{- $img = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $img -}}
+  {{- if $.fill -}}
+    {{- $img = .Fill (printf "%s webp" $.fill) -}}
+  {{- else if $.fit -}}
+    {{- $img = .Fit (printf "%s webp" $.fit) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

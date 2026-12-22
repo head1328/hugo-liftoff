@@ -4,6 +4,8 @@ date: 2026-04-15
 author: "Kevin"
 description: "Warum ein Hugo-Theme für Produkt-Landingpages."
 tags: ["release", "design"]
+fediverse:
+  comments: "https://mastodon.social/@Mastodon/117762358651459689"
 ---
 
 Ich habe für jede kleine Produktseite immer wieder dasselbe Gerüst

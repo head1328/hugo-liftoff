@@ -1,0 +1,31 @@
+{{- /*
+Share button for the Fediverse. Asks for the visitor's server and opens
+its share dialog (/share?text=, supported by Mastodon, Misskey and
+others). Rendered hidden; main.js reveals it, since the target host is
+only known at runtime. Enabled with params.fediverse.share = true.
+*/ -}}
+{{- $cfg := site.Params.fediverse | default dict -}}
+{{- if in (slice true "true") $cfg.share }}
+<div class="fedi-share" data-fedi-share data-text="{{ .Title }} {{ .Permalink }}" hidden>
+  <button class="btn btn--secondary btn--sm" type="button" popovertarget="liftoff-fedi-share">
+    {{- partial "icon.html" "simple-icons:mastodon" -}}
+    {{ i18n "share_fediverse" }}
+  </button>
+  <div class="funding fedi-share__dialog" id="liftoff-fedi-share" popover aria-labelledby="liftoff-fedi-share-title">
+    <div class="funding__head">
+      <h2 class="funding__title" id="liftoff-fedi-share-title">{{ i18n "share_fediverse" }}</h2>
+      <button class="funding__close" type="button" popovertarget="liftoff-fedi-share" popovertargetaction="hide" aria-label="{{ i18n "close" }}">
+        {{- partial "icon.html" "mdi:close" -}}
+      </button>
+    </div>
+    <form class="fedi-share__form">
+      <label class="fedi-share__label" for="liftoff-fedi-instance">{{ i18n "share_instance" }}</label>
+      <div class="fedi-share__row">
+        <input class="fedi-share__input" id="liftoff-fedi-instance" name="instance" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="mastodon.social" required>
+        <button class="btn btn--primary btn--sm" type="submit">{{ i18n "share_submit" }}</button>
+      </div>
+      <p class="funding__text fedi-share__hint">{{ i18n "share_hint" }}</p>
+    </form>
+  </div>
+</div>
+{{- end }}

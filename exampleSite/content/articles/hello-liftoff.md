@@ -4,6 +4,8 @@ date: 2026-04-15
 author: "Kevin"
 description: "Why I built a Hugo theme for product-landing pages."
 tags: ["release", "design"]
+fediverse:
+  comments: "https://mastodon.social/@Mastodon/117762358651459689"
 ---
 
 I kept rebuilding the same scaffold for every small product page: a

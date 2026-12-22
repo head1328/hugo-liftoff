@@ -1,0 +1,19 @@
+HTTP/2.0 401 Unauthorized
+Connection: close
+Cache-Control: no-store, private
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6df2fc67fd007f0-MUC
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 12:38:58 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2BoGQZ3R%2BOtlU%2BCtXVZm14a56RSxMe1kR8BK3MVrgvg1Twf4sOtgnd1Eg8sxQUX8sJyZmT9FG6clZz63D7zAYK0kx9G10%2FLyIn7zIPRpSX6budTBe09do%2BKbE7H8eg9%2F6NA%3D%3D"}]}
+Server: cloudflare
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IlZzVm52eXRoUkNucnRaTnlxVy9icVE9PSIsInZhbHVlIjoiRWkzYWpxNEtQQkRYd1dCQ0l3MVZ0T1VwcGdHMlNORUFBM1E4aG1GNXE5aVExOTQxUGdBV3V5QzVmNUcwK2tyclpKeDMxU0l1bEVwR1dlNklUZ1djd2tLYmwxQVpqYjJHb2N3YjU2dmpvdGFFRG9JL2pISncxN2lScXF1bmlFM0ciLCJtYWMiOiI5ODFiNzhhZGU4MzkzMzQxNzI0Mzg4M2Q5YzE5NGM2NTEzMGQxZWRjY2U1NWU3ZGZhMGU1NGU5MTUzNTBiY2RiIiwidGFnIjoiIn0%3D; expires=Thu, 25 Mar 2032 12:38:58 GMT; Max-Age=165888000; path=/; domain=.pixelfed.social; secure; samesite=lax
+Set-Cookie: pxfs=eyJpdiI6IlNkcnRnNnFuQi81ajZnN3RFc1FiTFE9PSIsInZhbHVlIjoiQ3dFZGQzejB4VlFLR2Y1RFVBWkpnc2xEZldhZjZ4L2w1T09zYmpaQzlUYXdvVHpndmQzYms3cWtyMGNpMS9wQkZuWWNaOEE1Nlpab2ZSM1U4MmRFNXFoWll3T1IvcmcvNzEwUXA4ZWVnTnh3REpEWkloWGZDL1ZUcHp2TGJRM2YiLCJtYWMiOiJiNzU5N2E0NTNlMWEyNmE2YWY4MDhmOWE2MzJmNjRhYjFkMmUxNmM4NDI3ZjFkMDdlYjI5MjJkZGUxZTQ3ZTE4IiwidGFnIjoiIn0%3D; expires=Thu, 25 Mar 2032 12:38:58 GMT; Max-Age=165888000; path=/; domain=.pixelfed.social; secure; httponly; samesite=lax
+Vary: Accept, Signature
+X-Etags-1: c2f3afd043e962842e4fce00ceb5da5d
+X-Etags-2: c2f3afd043e962842e4fce00ceb5da5d
+X-Frame-Options: SAMEORIGIN
+X-Varied-Accept: application/activity+json
+
+{"error":"Request not signed"}

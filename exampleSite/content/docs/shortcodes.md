@@ -804,3 +804,43 @@ Security Policy.
 ```
 
 {{< gist id="ef610702eda92bc3b89261dd2242c799" >}}
+
+---
+
+## `fediverse` {#fediverse}
+
+A card for a post, video or profile from any ActivityPub server:
+Mastodon, Loops, PeerTube, Pixelfed, Misskey and others. Author,
+text, image and counts are fetched at build time, images are served
+from the site. Servers that refuse unsigned requests, such as
+pixelfed.social, fall back to the page's preview tags.
+
+| Param | Type   | Description                                  |
+|-------|--------|----------------------------------------------|
+| `url` | string | Public URL of the post, video or profile.    |
+
+Hugo only reads ActivityPub responses if the site allows their media
+type. Without this setting every card falls back to preview tags:
+
+```toml
+[security.http]
+  mediaTypes = ['^application/activity\+json']
+```
+
+Videos from Loops and Mastodon (MP4) and from PeerTube (embedded
+player) get a play button. The player loads only on click, straight
+from the media host. Under a Content Security Policy, add those hosts
+to `media-src` (MP4) or `frame-src` (PeerTube), for example
+`media-src https://loopsusercontent.com` and
+`frame-src https://framatube.org`.
+
+```markdown
+{{</* fediverse url="https://mastodon.social/@Mastodon/117746010667745733" */>}}
+{{</* fediverse url="https://mastodon.social/@Mastodon" */>}}
+```
+
+{{< fediverse url="https://mastodon.social/@Mastodon/117746010667745733" >}}
+{{< fediverse url="https://mastodon.social/@Mastodon" >}}
+{{< fediverse url="https://loops.video/v/eYxjNmqx7s" >}}
+{{< fediverse url="https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d" >}}
+{{< fediverse url="https://pixelfed.social/p/pixelfed/999303074171335533" >}}

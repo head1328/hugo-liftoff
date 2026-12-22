@@ -1,0 +1,10 @@
+{{- /*
+Returns the first URL of an ActivityPub url, icon or image property,
+which may be a string, a Link or Image object, or a list of either.
+*/ -}}
+{{- $v := . -}}
+{{- range seq 2 -}}
+  {{- if reflect.IsSlice $v }}{{ $first := "" }}{{ range first 1 $v }}{{ $first = . }}{{ end }}{{ $v = $first }}{{ end -}}
+  {{- if reflect.IsMap $v }}{{ $v = $v.url | default $v.href | default "" }}{{ end -}}
+{{- end -}}
+{{- return (cond (eq (printf "%T" $v) "string") $v "") -}}

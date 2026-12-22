@@ -242,6 +242,39 @@ top-level table:
   linkText = "Zu den Release Notes"
 ```
 
+### Fediverse {#fediverse}
+
+```toml
+[params.fediverse]
+  creator = "@head@chaos.social"  # fediverse:creator meta tag
+  share   = true                  # share button below articles
+```
+
+`creator` adds the `fediverse:creator` meta tag. When an article is
+shared on Mastodon, the link preview credits this account. Mastodon
+only shows it if the account lists the site's domain under
+"Author attribution" in its profile settings. Override it per page
+with `fediverse.creator` in the front matter.
+
+`share = true` adds a share button below each article. Visitors enter
+their own server and get its share dialog with title and link filled
+in. The button needs JavaScript and stays hidden without it.
+
+Social links in `params.social` carry `rel="me"`. Mastodon shows the
+site as verified in the profile once the profile links back to it.
+
+Comments come from replies to a Fediverse post. Set the post per
+article:
+
+```toml
+[fediverse]
+  comments = "https://chaos.social/@head/117773224354483439"
+```
+
+Visitors load the replies with a click, straight from the post's
+server via the Mastodon API (Mastodon, GoToSocial, Akkoma). Under a
+Content Security Policy, add that server to `connect-src`.
+
 ### Social links
 
 Rendered in the footer. `icon` is an Iconify identifier. Internal paths
@@ -343,6 +376,7 @@ Fields the theme reads on top of Hugo's built-ins.
 | `weight`      | docs                | Index order and prev/next links      |
 | `tags`        | articles, docs      | Taxonomy terms, linked               |
 | `categories`  | articles            | Taxonomy terms, linked               |
+| `fediverse`   | articles            | `creator` and `comments`, see [Fediverse](#fediverse) |
 | `mark`        | blueprints          | Short label on the card, falls back to the first two title characters |
 | `filters`     | blueprints          | Filter buttons on the index, not a taxonomy |
 | `startFrom`   | blueprints          | Optional link to the matching reference page |

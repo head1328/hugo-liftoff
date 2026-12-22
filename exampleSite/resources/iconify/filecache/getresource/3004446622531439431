@@ -3,16 +3,16 @@ Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Ac
 Access-Control-Allow-Methods: GET, OPTIONS
 Access-Control-Allow-Origin: *
 Access-Control-Max-Age: 86400
-Age: 739
+Age: 1717
 Cache-Control: public, max-age=604800, min-refresh=604800, immutable
 Cf-Cache-Status: HIT
-Cf-Ray: a6defe14fcc4a118-MUC
+Cf-Ray: a6df15f6fb18ee26-MUC
 Content-Type: image/svg+xml; charset=utf-8
 Cross-Origin-Resource-Policy: cross-origin
-Date: Tue, 22 Dec 2026 12:05:02 GMT
+Date: Tue, 22 Dec 2026 12:21:21 GMT
 Last-Modified: Tue, 22 Dec 2026 11:52:43 GMT
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MhSfuXsEinYSL5VrAXmu9m3uVslXl2L4Xz5h2IBsfefIQ3VaievpubWykuvESCpwjIVQFG2NKos%2FbPCXas2Uc6cXqV%2B0vElKMH88Tw1tIZZV8hffaUv6X%2B3VrlLisHG%2B0zLkFQ%3D%3D"}]}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=X2cIXSbTHjlS0k53px4qQI4IJ%2BhW2F4W%2BZmNsdtcjf8wnCXRwzoAPcWp2brcm3YIks7h1mMpCOndXVa4CaPzrpMiT6qqCyGH4uBIykbcY4%2Bt6woHNNw7OxkcR013BlANgY%2FT7Q%3D%3D"}]}
 Server: cloudflare
 X-Etags-1: 40dbc49196a6a032405b976886a965fb
 X-Etags-2: 40dbc49196a6a032405b976886a965fb
