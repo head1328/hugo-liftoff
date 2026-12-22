@@ -5,6 +5,47 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-22
+
+### Added
+
+- Repository cards for Codeberg, Forgejo, Gitea, GitHub, GitLab,
+  Hugging Face and Ansible Galaxy. Description and counts are fetched
+  at build time, so the page loads nothing from third parties, see
+  [Repository cards](https://hugo-liftoff.kevinhorst.de/en/docs/shortcodes/#repository-cards).
+- `gist` shortcode: renders the files of a GitHub Gist as highlighted
+  code blocks at build time and works under a strict Content Security
+  Policy, see
+  [gist](https://hugo-liftoff.kevinhorst.de/en/docs/shortcodes/#gist).
+- `fediverse` shortcode: a card for a post, video or profile from any
+  ActivityPub server such as Mastodon, Loops, PeerTube or Pixelfed.
+  Images are served from the site, videos play only on click. Servers
+  that refuse unsigned requests fall back to the page's preview tags,
+  see [fediverse](https://hugo-liftoff.kevinhorst.de/en/docs/shortcodes/#fediverse).
+- Fediverse integration via `params.fediverse`: the
+  `fediverse:creator` meta tag for Mastodon link previews, a share
+  button below articles and comments from replies to a Fediverse post,
+  see [Fediverse](https://hugo-liftoff.kevinhorst.de/en/docs/configuration/#fediverse).
+- Makefile with the targets `serve`, `build`, `lint` and `clean` for
+  working on the theme.
+
+### Changed
+
+- The demo site and CI build with Hugo 0.172.4. The minimum stays at
+  0.156.
+- The devcontainer installs OpenSSH from trixie-backports, so Git over
+  SSH works with Codeberg's mldsa44-ed25519 host key, and pre-commit
+  from Debian instead of a Python feature.
+
+### Fixed
+
+- Tab labels stay on one row on narrow screens and scroll sideways
+  instead of wrapping.
+- Linked feature cards are clickable across the whole card.
+- The bundled Fira Code font ships with its SIL Open Font License, and
+  the font is documented under
+  [Code font](https://hugo-liftoff.kevinhorst.de/en/docs/customization/#code-font).
+
 ## [0.3.0] - 2026-11-14
 
 ### Added
@@ -154,6 +195,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   English i18n, build-time Iconify icons, and a bilingual demo site
   under `exampleSite/`.
 
+[0.4.0]: https://codeberg.org/head1328/hugo-liftoff/compare/v0.3.0...v0.4.0
 [0.3.0]: https://codeberg.org/head1328/hugo-liftoff/compare/v0.2.1...v0.3.0
 [0.2.1]: https://codeberg.org/head1328/hugo-liftoff/compare/v0.2.0...v0.2.1
 [0.2.0]: https://codeberg.org/head1328/hugo-liftoff/compare/v0.1.3...v0.2.0
